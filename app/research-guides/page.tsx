@@ -54,7 +54,30 @@ export default function ResearchGuidesIndex() {
       </h2>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-        {/* Latest Guide: 9 Supplement Pairs Compared */}
+        {/* Latest Guide: 4 Daily Supplements Compared */}
+        <Link
+          href="/research-guides/4-daily-supplements-compared"
+          className="bg-white border border-slate-200 rounded-xl p-6 hover:border-emerald-500 hover:shadow-md transition-all group flex flex-col justify-between"
+        >
+          <div>
+            <div className="flex items-center gap-2 text-xs text-slate-500 mb-2">
+              <span className="font-semibold text-emerald-700">Price &amp; Label Audit</span>
+              <span>•</span>
+              <span>Dec 11, 2026</span>
+            </div>
+            <h3 className="text-lg font-bold text-slate-900 group-hover:text-emerald-600 transition-colors mb-2">
+              4 Daily Supplements Compared by Cost Per Serving and Label Match
+            </h3>
+            <p className="text-slate-600 text-sm mb-4">
+              Cost per serving and label match breakdowns across probiotics, greens powders, berberine, and daily multivitamins.
+            </p>
+          </div>
+          <span className="text-emerald-600 font-semibold text-sm inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+            Read Guide &rarr;
+          </span>
+        </Link>
+
+        {/* Guide: 9 Supplement Pairs Compared */}
         <Link
           href="/research-guides/9-supplement-pairs-compared"
           className="bg-white border border-slate-200 rounded-xl p-6 hover:border-emerald-500 hover:shadow-md transition-all group flex flex-col justify-between"
