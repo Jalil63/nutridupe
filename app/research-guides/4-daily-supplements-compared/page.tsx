@@ -135,19 +135,18 @@ export default function FourDailySupplementsComparedPage() {
 
       <section className="mt-10 space-y-4 text-base leading-relaxed text-foreground">
         <h2 className="text-2xl font-bold tracking-tight">
-          Probiotics: comparing cost per serving against Seed DS-01
+          Berberine: comparing cost per serving and label match
         </h2>
         <p>
-          People commonly take probiotics to support gut microbiome balance and everyday digestion.
-          On NutriDupe, Seed DS-01 ($2.00 per serving) appears alongside lower-cost options such as
-          Renew Life Ultimate Flora Extra Care 30B ($0.73 per serving, 64% cheaper per serving at
-          an 84% label match) and NOW Probiotic-10 ($0.25 per serving, 88% cheaper per serving at
-          an 88% label match).
+          People commonly look into berberine in connection with metabolic health and blood sugar
+          support. On NutriDupe, Pendulum Metabolic Daily ($2.00 per serving) is paired with
+          Integrative Therapeutics Berberine ($0.55 per serving, 73% cheaper per serving at a 90%
+          label match).
         </p>
         <p>
-          Because an 88% label match is not a 100% identical formula, check colony forming units
-          (CFU) per serving, specific bacterial strains, capsule format, and storage instructions
-          before switching.
+          Because a 90% label match is not a 100% identical formula, compare serving sizes,
+          capsule counts, active ingredients, and individual suitability carefully, especially if you
+          take prescription medications.
         </p>
       </section>
 
