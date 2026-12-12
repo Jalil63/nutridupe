@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 const PAGE_URL = 'https://www.nutridupe.com/research-guides/4-daily-supplements-compared';
-const COVER_IMAGE = '/images/Cover%20image%204%20Supplments%20comapred.png';
+const COVER_IMAGE = '/images/Cover%20image%204%20Supplements%20compared.jpeg';
 const TITLE = '4 Daily Supplements Compared by Cost Per Serving and Label Match';
 const DESCRIPTION =
   'Compare cost per serving and label match scores across probiotics, greens powders, berberine, and multivitamins on NutriDupe. Prices as of Dec 11, 2026.';
