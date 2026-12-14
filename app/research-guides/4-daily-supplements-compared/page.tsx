@@ -110,11 +110,10 @@ export default function FourDailySupplementsComparedPage() {
           How this guide compares 4 daily supplement categories
         </h2>
         <p>
-          Comparing printed Supplement Facts labels by cost per serving shows savings from 31% to
-          88% across probiotics, greens powders, berberine, and daily multivitamins. While NutriDupe
-          covers additional categories such as creatine and collagen, this guide focuses on four
-          widely searched daily categories where per-serving price differences stand out on the
-          site.
+          Comparing printed Supplement Facts labels and cost per serving across NutriDupe shows
+          savings from 31% to 88% across probiotics, greens powders, berberine, and daily
+          multivitamins. While NutriDupe covers additional categories such as creatine and collagen,
+          this guide focuses on four widely searched daily categories featured on the site.
         </p>
         <p>
           On NutriDupe, a label match score compares printed Supplement Facts panels, active
@@ -123,10 +122,7 @@ export default function FourDailySupplementsComparedPage() {
         </p>
         <p>
           Compare all listed pairs on{' '}
-          <Link
-            href="/compare?utm_source=nutridupe&utm_medium=guide&utm_campaign=4_daily_supplements_top"
-            className="font-medium text-primary underline"
-          >
+          <Link href="/compare" className="font-medium text-primary underline">
             www.nutridupe.com/compare
           </Link>
           .
@@ -135,18 +131,18 @@ export default function FourDailySupplementsComparedPage() {
 
       <section className="mt-10 space-y-4 text-base leading-relaxed text-foreground">
         <h2 className="text-2xl font-bold tracking-tight">
-          Berberine: comparing cost per serving and label match
+          Probiotics: comparing cost per serving and label match
         </h2>
         <p>
-          People commonly look into berberine in connection with metabolic health and blood sugar
-          support. On NutriDupe, Pendulum Metabolic Daily ($2.00 per serving) is paired with
-          Integrative Therapeutics Berberine ($0.55 per serving, 73% cheaper per serving at a 90%
-          label match).
+          Probiotics are live beneficial bacteria formulas commonly taken to support gut microbiome
+          balance and everyday digestive comfort. On NutriDupe, Seed DS-01 Daily Synbiotic ($2.00
+          per serving) is compared with NOW Probiotic-10 ($0.25 per serving, 88% cheaper per
+          serving at an 88% label match), and with Renew Life Ultimate Flora Extra Care 30B ($0.73
+          per serving, 64% cheaper per serving at an 84% label match).
         </p>
         <p>
-          Because a 90% label match is not a 100% identical formula, compare serving sizes,
-          capsule counts, active ingredients, and individual suitability carefully, especially if you
-          take prescription medications.
+          Because even an 88% or 84% label match is not an identical formula, compare specific
+          bacterial strains, CFU counts, capsule format, and storage instructions on the label.
         </p>
       </section>
 
@@ -171,19 +167,19 @@ export default function FourDailySupplementsComparedPage() {
 
       <section className="mt-10 space-y-4 text-base leading-relaxed text-foreground">
         <h2 className="text-2xl font-bold tracking-tight">
-          Berberine: treating this pair as a category comparison
+          Berberine: comparing cost per serving and label match
         </h2>
         <p>
           People commonly look into berberine in connection with metabolic health and blood sugar
           support. On NutriDupe, Pendulum Metabolic Daily ($2.00 per serving) is paired with
-          Integrative Therapeutics Berberine ($0.55 per serving, 73% cheaper per serving) as a
-          category pair rather than a direct formula match.
+          Integrative Therapeutics Berberine ($0.55 per serving, 73% cheaper per serving at a 90%
+          label match).
         </p>
         <p>
-          Pendulum Metabolic Daily is formulated as a probiotic blend whereas Integrative
-          Therapeutics Berberine is a berberine product, so they do not share a direct
-          ingredient-for-ingredient label match. Compare serving counts, active amounts, and
-          individual suitability carefully.
+          Because a 90% label match is not a 100% identical formula and Pendulum Metabolic Daily
+          is a probiotic blend whereas Integrative Therapeutics Berberine is a berberine product,
+          compare serving sizes, capsule counts, active ingredients, and individual suitability
+          carefully, and consult a doctor if taking medication.
         </p>
       </section>
 
@@ -231,10 +227,7 @@ export default function FourDailySupplementsComparedPage() {
         </div>
         <p className="pt-2">
           Browse the full comparison table on{' '}
-          <Link
-            href="/compare?utm_source=nutridupe&utm_medium=guide&utm_campaign=4_daily_supplements_bottom"
-            className="font-medium text-primary underline"
-          >
+          <Link href="/compare" className="font-medium text-primary underline">
             www.nutridupe.com/compare
           </Link>
           .
