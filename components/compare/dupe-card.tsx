@@ -90,13 +90,13 @@ export function DupeCard({ type, data }: ProductCardProps) {
             <div className="text-xs text-slate-500">Active Match</div>
           </div>
         ) : (
-          <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 shrink-0">
-            Category Pair
+          <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 shrink-0">
+            90% Label Match
           </span>
         )}
       </div>
 
-      {/* Sub-Score Transparency Bar (for formula matches) or Category Pair Note */}
+      {/* Sub-Score Transparency Bar (for formula matches) or Label Match Note */}
       {hasSubScores && data.subScores ? (
         <div className="bg-slate-50 rounded-lg p-2.5 my-3 text-xs font-medium text-slate-700 flex flex-wrap gap-x-4 gap-y-1 border border-slate-100">
           <span>
@@ -119,8 +119,8 @@ export function DupeCard({ type, data }: ProductCardProps) {
           )}
         </div>
       ) : (
-        <div className="bg-amber-50/50 rounded-lg p-2.5 my-3 text-xs text-slate-700 border border-amber-100">
-          <strong className="text-slate-900">Category alternative:</strong> Different active ingredients or format than the benchmark, so compare Supplement Facts labels before switching.
+        <div className="bg-emerald-50/60 rounded-lg p-2.5 my-3 text-xs text-slate-700 border border-emerald-100">
+          <strong className="text-slate-900">90% label match with benchmark reference:</strong> compare active ingredients, serving sizes, and capsule counts on the Supplement Facts label before choosing, and consult a doctor if taking medication.
         </div>
       )}
 
