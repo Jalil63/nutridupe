@@ -102,7 +102,7 @@ export default function RootLayout({
         {/* Global Footer */}
         <footer className="bg-gray-900 text-gray-400 text-xs py-12 border-t border-gray-800 mt-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {/* Brand Summary */}
               <div className="space-y-3">
                 <Link href="/" className="inline-block py-1">
@@ -144,17 +144,6 @@ export default function RootLayout({
                     </a>
                   </li>
                 </ul>
-              </div>
-
-              {/* System Link */}
-              <div>
-                <h4 className="text-white font-semibold mb-3">System</h4>
-                <Link
-                  href="/admin"
-                  className="inline-block px-3 py-1.5 border border-gray-700 rounded text-gray-300 hover:border-gray-500 hover:text-white transition text-xs font-medium"
-                >
-                  🛡️ Admin Portal
-                </Link>
               </div>
             </div>
 
