@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     type: 'article',
     publishedTime: '2026-12-11',
-    modifiedTime: '2026-12-11',
+    modifiedTime: '2026-12-15',
     images: [
       {
         url: COVER_IMAGE,
@@ -82,7 +82,7 @@ export default function FourDailySupplementsComparedPage() {
         </h1>
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
           <span>Published: December 11, 2026</span>
-          <span>Updated: December 11, 2026</span>
+          <span>Updated: December 15, 2026</span>
         </div>
       </header>
 
@@ -121,9 +121,9 @@ export default function FourDailySupplementsComparedPage() {
           clinical outcomes. Prices reflect the listed cost per serving as of December 11, 2026.
         </p>
         <p>
-          Compare all listed pairs on{' '}
+          Explore all listed pairs on the{' '}
           <Link href="/compare" className="font-medium text-primary underline">
-            www.nutridupe.com/compare
+            main comparison page
           </Link>
           .
         </p>
@@ -176,10 +176,11 @@ export default function FourDailySupplementsComparedPage() {
           label match).
         </p>
         <p>
-          Because a 90% label match is not a 100% identical formula and Pendulum Metabolic Daily
-          is a probiotic blend whereas Integrative Therapeutics Berberine is a berberine product,
-          compare serving sizes, capsule counts, active ingredients, and individual suitability
-          carefully, and consult a doctor if taking medication.
+          NutriDupe scores this pair at 90% within the metabolic support category, but the active
+          ingredients differ—Pendulum Metabolic Daily is a probiotic blend whereas Integrative
+          Therapeutics Berberine is a berberine product—so it is not a formula match. Compare
+          serving sizes, capsule counts, and active ingredients, and consult a doctor if taking
+          medication.
         </p>
       </section>
 
@@ -226,9 +227,9 @@ export default function FourDailySupplementsComparedPage() {
           </div>
         </div>
         <p className="pt-2">
-          Browse the full comparison table on{' '}
-          <Link href="/compare" className="font-medium text-primary underline">
-            www.nutridupe.com/compare
+          Browse the{' '}
+          <Link href="/compare-formulas" className="font-medium text-primary underline">
+            Full comparison table
           </Link>
           .
         </p>
