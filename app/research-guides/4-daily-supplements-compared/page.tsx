@@ -8,7 +8,7 @@ const DESCRIPTION =
   'Compare cost per serving and label match scores across probiotics, greens powders, berberine, and multivitamins on NutriDupe. Prices as of Dec 11, 2026.';
 
 export const metadata: Metadata = {
-  title: `${TITLE} | NutriDupe`,
+  title: TITLE
   description: DESCRIPTION,
   alternates: {
     canonical: PAGE_URL,
