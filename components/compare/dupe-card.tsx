@@ -120,7 +120,7 @@ export function DupeCard({ type, data }: ProductCardProps) {
         </div>
       ) : (
         <div className="bg-emerald-50/60 rounded-lg p-2.5 my-3 text-xs text-slate-700 border border-emerald-100">
-          <strong className="text-slate-900">90% label match with benchmark reference:</strong> compare active ingredients, serving sizes, and capsule counts on the Supplement Facts label before choosing, and consult a doctor if taking medication.
+          <strong className="text-slate-900">90% label match with benchmark reference.</strong> The active ingredients differ from the benchmark, so compare serving sizes, capsule counts, and the Supplement Facts label before choosing, and consult a doctor if taking medication.
         </div>
       )}
 
