@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getAllBenchmarks } from '@/lib/data';
 import Link from 'next/link';
-import { Search, SlidersHorizontal, ArrowUpDown } from 'lucide-react';
+import { Search, SlidersHorizontal } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
@@ -74,14 +74,14 @@ export default async function CompareFormulasPage({ searchParams }: CompareFormu
         <span className="font-semibold text-slate-900 uppercase tracking-wide block mb-1">
           Editorial & Affiliate Disclosure
         </span>
-        NutriDupe earns commissions from retailers when you purchase through our links.{" "}
-   <strong className="font-semibold text-slate-800">
-   As an Amazon Associate I earn from qualifying purchases.
-   </strong>{" "}
-  Our benchmark criteria and scoring models are defined and published in advance and do not change based on commission rates.{" "}
-  <Link href="/research-methodology" className="text-emerald-700 underline font-medium hover:text-emerald-800">
-  Read our methodology
-  </Link>
+        NutriDupe earns commissions from retailers when you purchase through our links.{' '}
+        <strong className="font-semibold text-slate-800">
+          As an Amazon Associate I earn from qualifying purchases.
+        </strong>{' '}
+        Our benchmark criteria and scoring models are defined and published in advance and do not change based on commission rates.{' '}
+        <Link href="/research-methodology" className="text-emerald-700 underline font-medium hover:text-emerald-800">
+          Read our methodology
+        </Link>
       </div>
 
       {/* Header */}
@@ -206,6 +206,10 @@ export default async function CompareFormulasPage({ searchParams }: CompareFormu
                     ? Math.round(((dupe.benchmarkCost - dupeCost) / dupe.benchmarkCost) * 100)
                     : null;
 
+                const isDifferentActivePair =
+                  Boolean(dupe.is_category_pair || dupe.isCategoryPair) ||
+                  (dupe.name || '').toLowerCase().includes('berberine');
+
                 return (
                   <tr key={dupe.id || idx} className="hover:bg-slate-50/70 transition">
                     <td className="px-5 py-4">
@@ -234,6 +238,11 @@ export default async function CompareFormulasPage({ searchParams }: CompareFormu
                       <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">
                         {dupe.match_percentage || 90}% Match
                       </span>
+                      {isDifferentActivePair && (
+                        <span className="block text-[11px] text-amber-800 mt-1 max-w-[200px] leading-snug">
+                          Different active ingredients: compare labels first
+                        </span>
+                      )}
                     </td>
 
                     <td className="px-5 py-4">
