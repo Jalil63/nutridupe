@@ -5,10 +5,10 @@ const PAGE_URL = 'https://www.nutridupe.com/research-guides/4-daily-supplements-
 const COVER_IMAGE = '/images/Cover%20image%204%20Supplements%20compared.jpeg';
 const TITLE = '4 Daily Supplements Compared by Cost Per Serving and Label Match';
 const DESCRIPTION =
-  'Compare cost per serving and label match scores across probiotics, greens powders, berberine, and multivitamins on NutriDupe. Prices as of Dec 11, 2026.';
+  'Compare cost per serving and label match scores across probiotics, greens powders, berberine, and multivitamins on NutriDupe. Prices as of Dec 18, 2026.';
 
 export const metadata: Metadata = {
-  title: TITLE
+  title: TITLE,
   description: DESCRIPTION,
   alternates: {
     canonical: PAGE_URL,
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     type: 'article',
     publishedTime: '2026-12-11',
-    modifiedTime: '2026-12-15',
+    modifiedTime: '2026-12-18',
     images: [
       {
         url: COVER_IMAGE,
@@ -82,7 +82,7 @@ export default function FourDailySupplementsComparedPage() {
         </h1>
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
           <span>Published: December 11, 2026</span>
-          <span>Updated: December 15, 2026</span>
+          <span>Updated: December 18, 2026</span>
         </div>
       </header>
 
@@ -111,14 +111,14 @@ export default function FourDailySupplementsComparedPage() {
         </h2>
         <p>
           Comparing printed Supplement Facts labels and cost per serving across NutriDupe shows
-          savings from 31% to 88% across probiotics, greens powders, berberine, and daily
+          savings from 31% to 89% across probiotics, greens powders, berberine, and daily
           multivitamins. While NutriDupe covers additional categories such as creatine and collagen,
           this guide focuses on four widely searched daily categories featured on the site.
         </p>
         <p>
           On NutriDupe, a label match score compares printed Supplement Facts panels, active
           ingredients, and listed amounts rather than lab testing, manufacturing quality, or
-          clinical outcomes. Prices reflect the listed cost per serving as of December 11, 2026.
+          clinical outcomes. Prices reflect the listed cost per serving as of December 18, 2026.
         </p>
         <p>
           Explore all listed pairs on the{' '}
@@ -136,9 +136,9 @@ export default function FourDailySupplementsComparedPage() {
         <p>
           Probiotics are live beneficial bacteria formulas commonly taken to support gut microbiome
           balance and everyday digestive comfort. On NutriDupe, Seed DS-01 Daily Synbiotic ($2.00
-          per serving) is compared with NOW Probiotic-10 ($0.25 per serving, 88% cheaper per
-          serving at an 88% label match), and with Renew Life Ultimate Flora Extra Care 30B ($0.73
-          per serving, 64% cheaper per serving at an 84% label match).
+          per serving) is compared with NOW Probiotic-10 ($0.23 per serving, 89% cheaper per
+          serving at an 88% label match), and with Renew Life Ultimate Flora Extra Care 30B ($0.67
+          per serving, 67% cheaper per serving at an 84% label match).
         </p>
         <p>
           Because even an 88% or 84% label match is not an identical formula, compare specific
@@ -153,9 +153,9 @@ export default function FourDailySupplementsComparedPage() {
         <p>
           Greens powders vary widely in price per scoop, so comparing active ingredient lists and
           cost per serving helps you spot high markups. On NutriDupe, Athletic Greens AG1 ($2.83 per
-          serving) is compared with Bloom Greens &amp; Superfoods ($0.93 per serving, 67% cheaper
+          serving) is compared with Bloom Greens &amp; Superfoods ($1.17 per serving, 59% cheaper
           per serving at a 78% label match), while Organifi Green Juice ($1.81 per serving) is
-          compared with Amazing Grass Greens Blend ($0.75 per serving, 59% cheaper per serving at a
+          compared with Amazing Grass Greens Blend ($0.80 per serving, 56% cheaper per serving at a
           94% label match).
         </p>
         <p>
