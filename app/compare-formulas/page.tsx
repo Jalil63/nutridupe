@@ -258,7 +258,9 @@ export default async function CompareFormulasPage({ searchParams }: CompareFormu
 
                     <td className="px-5 py-4">
                       <span className="font-bold text-slate-900">
-                        {dupeCost > 0 ? `$${dupeCost.toFixed(2)}` : 'N/A'}
+                        {dupeCost > 0
+  ? `$${(Math.round((dupeCost + Number.EPSILON) * 100) / 100).toFixed(2)}`
+  : 'N/A'}
                       </span>
                       {savingsPct !== null && (
                         <span className="block text-xs font-semibold text-emerald-700">
