@@ -174,8 +174,9 @@ export async function getIngredientBySlug(slug: string) {
 }
 
 export function formatCurrency(value: number): string {
-  const formatted = Number(value || 0).toFixed(2);
-  return `$${formatted}`;
+  const num = Number(value || 0);
+  const rounded = Math.round((num + Number.EPSILON) * 100) / 100;
+  return `$${rounded.toFixed(2)}`;
 }
 
 export function calculateSavings(benchmarkPrice: number, dupePrice: number): { amount: number; percentage: number } {
