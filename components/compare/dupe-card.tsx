@@ -146,7 +146,9 @@ export function DupeCard({ type, data }: ProductCardProps) {
       <div className="flex items-center justify-between pt-3 border-t border-slate-100 text-sm">
         <div>
           <span className="text-slate-900 font-bold">
-            ${computedCostPerServing !== null ? computedCostPerServing.toFixed(2) : cleanPrice(data.costPerServing)}
+            ${computedCostPerServing !== null
+  ? (Math.round((computedCostPerServing + Number.EPSILON) * 100) / 100).toFixed(2)
+  : cleanPrice(data.costPerServing)}
           </span>
           <span className="text-slate-500 text-xs">
             {' '}
