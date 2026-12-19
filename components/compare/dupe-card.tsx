@@ -1,4 +1,5 @@
 import React from 'react';
+import { getCostPerServing } from '@/lib/data';
 
 interface SubScores {
   overlap?: number | null;
@@ -17,14 +18,26 @@ interface ProductCardProps {
     activeMatchPercentage?: number | null;
     isCategoryPair?: boolean;
     subScores?: SubScores | null;
-    costPerServing?: string;
-    retailPrice?: string;
-    servings?: number;
-    savingsVsBenchmark?: string;
+    costPerServing?: string | number | null;
+    retailPrice?: string | number | null;
+    servings?: number | null;
+    savingsVsBenchmark?: string | number | null;
   };
 }
 
-const cleanPrice = (val?: string) => (val ? val.replace(/^\$/, '') : '');
+const parseNumeric = (val?: string | number | null): number | null => {
+  if (val === null || val === undefined) return null;
+  if (typeof val === 'number') return Number.isFinite(val) ? val : null;
+  const cleaned = val.replace(/[^0-9.-]/g, '');
+  if (!cleaned) return null;
+  const parsed = Number(cleaned);
+  return Number.isFinite(parsed) ? parsed : null;
+};
+
+const cleanPrice = (val?: string | number | null): string => {
+  const num = parseNumeric(val);
+  return num !== null ? num.toFixed(2) : '';
+};
 
 export function DupeCard({ type, data }: ProductCardProps) {
   // 1. Reference Benchmark Card (Non-purchasable target specification)
@@ -71,6 +84,11 @@ export function DupeCard({ type, data }: ProductCardProps) {
   const showBrandLabel =
     normalizedBrand.length > 0 &&
     !normalizedProduct.toLowerCase().startsWith(normalizedBrand.toLowerCase());
+
+  const retailNum = parseNumeric(data.retailPrice);
+  const computedCostPerServing =
+    getCostPerServing(retailNum, data.servings) ?? parseNumeric(data.costPerServing);
+  const savingsNum = parseNumeric(data.savingsVsBenchmark);
 
   // 2. Third-Party Dupe Card
   return (
@@ -127,15 +145,19 @@ export function DupeCard({ type, data }: ProductCardProps) {
       {/* Pricing & Savings */}
       <div className="flex items-center justify-between pt-3 border-t border-slate-100 text-sm">
         <div>
-          <span className="text-slate-900 font-bold">${cleanPrice(data.costPerServing)}</span>
+          <span className="text-slate-900 font-bold">
+            ${computedCostPerServing !== null ? computedCostPerServing.toFixed(2) : cleanPrice(data.costPerServing)}
+          </span>
           <span className="text-slate-500 text-xs">
             {' '}
             / serving (${cleanPrice(data.retailPrice)} / {data.servings} servings)
           </span>
         </div>
-        <div className="text-emerald-700 font-semibold text-xs bg-emerald-50 px-2.5 py-1 rounded-md">
-          Save {data.savingsVsBenchmark}% vs Benchmark
-        </div>
+        {savingsNum !== null && (
+          <div className="text-emerald-700 font-semibold text-xs bg-emerald-50 px-2.5 py-1 rounded-md">
+            Save {Math.round(savingsNum)}% vs Benchmark
+          </div>
+        )}
       </div>
     </div>
   );
