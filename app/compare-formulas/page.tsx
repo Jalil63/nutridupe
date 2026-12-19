@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getAllBenchmarks } from '@/lib/data';
+import { getAllBenchmarks, getCostPerServing, calculateSavings } from '@/lib/data';
 import Link from 'next/link';
 import { Search, SlidersHorizontal } from 'lucide-react';
 
@@ -31,16 +31,27 @@ export default async function CompareFormulasPage({ searchParams }: CompareFormu
     benchmarks = [];
   }
 
-  // Flatten all dupes across every benchmark so users compare formulas directly
-  const allDupes = (benchmarks || []).flatMap((benchmark) =>
-    (benchmark.dupes || []).map((dupe: any) => ({
-      ...dupe,
-      benchmarkName: benchmark.name,
-      benchmarkSlug: benchmark.slug,
-      benchmarkCost: Number(benchmark.price_per_serving || 0),
-      categoryName: benchmark.category?.name || 'Supplement',
-    }))
-  );
+  // Flatten all dupes across every benchmark using dynamic per-serving cost
+  const allDupes = (benchmarks || []).flatMap((benchmark) => {
+    const benchmarkCost =
+      getCostPerServing(benchmark.price, benchmark.servings_per_container) ??
+      Number(benchmark.price_per_serving || 0);
+
+    return (benchmark.dupes || []).map((dupe: any) => {
+      const dupeCost =
+        getCostPerServing(dupe.price ?? dupe.retail_price, dupe.servings_per_container ?? dupe.servings) ??
+        Number(dupe.price_per_serving || 0);
+
+      return {
+        ...dupe,
+        benchmarkName: benchmark.name,
+        benchmarkSlug: benchmark.slug,
+        benchmarkCost,
+        computedCostPerServing: dupeCost,
+        categoryName: benchmark.category?.name || 'Supplement',
+      };
+    });
+  });
 
   // Filter by query, minimum match score, and max cost per serving
   const filtered = allDupes
@@ -53,7 +64,7 @@ export default async function CompareFormulasPage({ searchParams }: CompareFormu
         (dupe.categoryName || '').toLowerCase().includes(query);
 
       const score = Number(dupe.match_percentage || 0);
-      const cost = Number(dupe.price_per_serving || 0);
+      const cost = Number(dupe.computedCostPerServing || 0);
 
       const matchesScore = score >= minMatch;
       const matchesPrice = maxPrice <= 0 || (cost > 0 && cost <= maxPrice);
@@ -62,7 +73,7 @@ export default async function CompareFormulasPage({ searchParams }: CompareFormu
     })
     .sort((a, b) => {
       if (sortBy === 'price') {
-        return Number(a.price_per_serving || 999) - Number(b.price_per_serving || 999);
+        return Number(a.computedCostPerServing || 999) - Number(b.computedCostPerServing || 999);
       }
       return Number(b.match_percentage || 0) - Number(a.match_percentage || 0);
     });
@@ -200,10 +211,10 @@ export default async function CompareFormulasPage({ searchParams }: CompareFormu
             </thead>
             <tbody className="divide-y divide-slate-100">
               {filtered.map((dupe: any, idx: number) => {
-                const dupeCost = Number(dupe.price_per_serving || 0);
+                const dupeCost = Number(dupe.computedCostPerServing || 0);
                 const savingsPct =
                   dupe.benchmarkCost > 0 && dupeCost > 0 && dupeCost < dupe.benchmarkCost
-                    ? Math.round(((dupe.benchmarkCost - dupeCost) / dupe.benchmarkCost) * 100)
+                    ? calculateSavings(dupe.benchmarkCost, dupeCost).percentage
                     : null;
 
                 const isDifferentActivePair =
@@ -249,7 +260,7 @@ export default async function CompareFormulasPage({ searchParams }: CompareFormu
                       <span className="font-bold text-slate-900">
                         {dupeCost > 0 ? `$${dupeCost.toFixed(2)}` : 'N/A'}
                       </span>
-                      {savingsPct && (
+                      {savingsPct !== null && (
                         <span className="block text-xs font-semibold text-emerald-700">
                           Save {savingsPct}% vs baseline
                         </span>
