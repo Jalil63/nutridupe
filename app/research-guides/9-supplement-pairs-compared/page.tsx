@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 const PAGE_URL = 'https://www.nutridupe.com/research-guides/9-supplement-pairs-compared';
-const COVER_IMAGE = '/images/9-supplement-pairs-compared-cover.png';
+const COVER_IMAGE = '/images/9-supplement-pairs-compared-cover.jpeg';
 const TITLE = '9 Supplement Pairs Compared: Up to 89% Cheaper per Serving';
 const DESCRIPTION =
   'Compare 9 supplement pairs across 16 products on NutriDupe using label match scores, price per serving, and brand quality and testing claims.';
