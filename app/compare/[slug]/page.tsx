@@ -127,7 +127,7 @@ export default async function ComparisonPage({ params }: { params: any }) {
           const dupeServingCost =
             getCostPerServing(bottlePriceNum, servingsCount) ??
             Number(dupe.price_per_serving || 0);
-          const costServ = dupeServingCost.toFixed(2);
+          const costServ = (Math.round((dupeServingCost + Number.EPSILON) * 100) / 100).toFixed(2);
 
           const computedSavings =
             benchmarkServingCost > 0 && dupeServingCost > 0
