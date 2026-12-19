@@ -183,3 +183,11 @@ export function calculateSavings(benchmarkPrice: number, dupePrice: number): { a
   const percentage = benchmarkPrice > 0 ? Math.round((amount / benchmarkPrice) * 100) : 0;
   return { amount, percentage };
 }
+
+export function getCostPerServing(
+  price: number | null | undefined,
+  servings: number | null | undefined
+): number | null {
+  if (!price || !servings || servings <= 0) return null;
+  return price / servings;
+}
