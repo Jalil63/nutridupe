@@ -1,4 +1,4 @@
-import { getAllBenchmarks } from '@/lib/data';
+import { getAllBenchmarks, getCostPerServing, formatCurrency } from '@/lib/data';
 import Link from 'next/link';
 import { Search } from 'lucide-react';
 
@@ -11,7 +11,7 @@ interface ComparePageProps {
 export default async function ComparePage({ searchParams }: ComparePageProps) {
   const resolvedSearchParams = searchParams instanceof Promise ? await searchParams : searchParams;
   const query = resolvedSearchParams?.q?.trim() || '';
-  
+
   let benchmarks: any[] = [];
   try {
     benchmarks = await getAllBenchmarks();
@@ -48,16 +48,16 @@ export default async function ComparePage({ searchParams }: ComparePageProps) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-     {/* Editorial & Affiliate Disclosure */}
+      {/* Editorial & Affiliate Disclosure */}
       <div className="mb-6 rounded-lg bg-slate-50 border border-slate-200 p-4 text-xs text-slate-600 leading-relaxed">
         <span className="font-semibold text-slate-900 uppercase tracking-wide block mb-1">
           Editorial & Affiliate Disclosure
         </span>
         <strong className="font-semibold text-slate-800">
           As an Amazon Associate, I earn from qualifying purchases.
-        </strong>{" "}
-        NutriDupe earns commissions on qualifying purchases made through product links at no extra cost to you.{" "}
-        Our benchmark criteria and scoring models are defined and published in advance and do not change based on commission rates.{" "}
+        </strong>{' '}
+        NutriDupe earns commissions on qualifying purchases made through product links at no extra cost to you.{' '}
+        Our benchmark criteria and scoring models are defined and published in advance and do not change based on commission rates.{' '}
         <a href="/research-methodology" className="text-emerald-700 underline font-medium hover:text-emerald-800">
           Read our methodology
         </a>
@@ -106,6 +106,9 @@ export default async function ComparePage({ searchParams }: ComparePageProps) {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((benchmark) => {
             const dupeCount = benchmark.dupes?.length || 0;
+            const referenceCostPerServing =
+              getCostPerServing(benchmark.price, benchmark.servings_per_container) ??
+              (benchmark.price_per_serving ? Number(benchmark.price_per_serving) : null);
 
             return (
               <div
@@ -133,7 +136,9 @@ export default async function ComparePage({ searchParams }: ComparePageProps) {
                     <div>
                       <span className="block text-[11px] text-slate-400">Reference Cost</span>
                       <span className="font-semibold text-slate-800 text-sm">
-                        {benchmark.price_per_serving ? `$${Number(benchmark.price_per_serving).toFixed(2)} / serv` : 'N/A'}
+                        {referenceCostPerServing !== null
+                          ? `${formatCurrency(referenceCostPerServing)} / serv`
+                          : 'N/A'}
                       </span>
                     </div>
                     <Link
