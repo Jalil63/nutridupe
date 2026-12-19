@@ -3,12 +3,12 @@ import Link from 'next/link';
 
 const PAGE_URL = 'https://www.nutridupe.com/research-guides/9-supplement-pairs-compared';
 const COVER_IMAGE = '/images/9-supplement-pairs-compared-cover.png';
-const TITLE = '9 Supplement Pairs Compared: Up to 88% Cheaper per Serving';
+const TITLE = '9 Supplement Pairs Compared: Up to 89% Cheaper per Serving';
 const DESCRIPTION =
   'Compare 9 supplement pairs across 16 products on NutriDupe using label match scores, price per serving, and brand quality and testing claims.';
 
 export const metadata: Metadata = {
-  title: `${TITLE} | NutriDupe`,
+  title: TITLE,
   description: DESCRIPTION,
   alternates: {
     canonical: PAGE_URL,
@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     type: 'article',
     publishedTime: '2026-11-25',
-    modifiedTime: '2026-11-25',
+    modifiedTime: '2026-12-18',
     images: [
       {
         url: COVER_IMAGE,
         width: 1920,
         height: 1080,
-        alt: 'Matched Formulas. Up to 88% Less per Serving.',
+        alt: 'Matched Formulas. Up to 89% Less per Serving.',
       },
     ],
   },
@@ -42,18 +42,18 @@ export default function SupplementPairsArticlePage() {
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
       <header className="mb-8 border-b border-border pb-6">
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          9 Supplement Pairs Compared: Up to 88% Cheaper per Serving
+          9 Supplement Pairs Compared: Up to 89% Cheaper per Serving
         </h1>
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
           <span>Published: November 25, 2026</span>
-          <span>Updated: November 25, 2026</span>
+          <span>Updated: December 18, 2026</span>
         </div>
       </header>
 
       <div className="mb-8 overflow-hidden rounded-xl border border-border shadow-sm">
         <img
           src={COVER_IMAGE}
-          alt="Matched Formulas. Up to 88% Less per Serving."
+          alt="Matched Formulas. Up to 89% Less per Serving."
           className="h-auto w-full object-cover"
         />
       </div>
@@ -65,14 +65,13 @@ export default function SupplementPairsArticlePage() {
 
       <div className="space-y-4 text-base leading-relaxed text-foreground">
         <p>
-          BulkSupplements creatine costs $0.17 a serving. Thorne&apos;s costs $0.49. At one serving
-          a day, that is about $115 a year for a 100% match on the label.
+          BulkSupplements creatine costs $0.20 a serving. Thorne&apos;s costs $0.49. At one serving
+          a day, that is about $106 a year for a 100% match on the label.
         </p>
         <p>
           That is one of 9 pairs on NutriDupe, which lists 16 products (7 benchmarks and 9
-          alternatives). Eight pairs are formula matches and one is a category pair. The biggest
-          saving is 88%, but that pair is an 88% match, not an identical formula, so check the
-          ingredients before you switch.
+          alternatives). The biggest saving is 89%, but that pair is an 88% match, not an
+          identical formula, so check the ingredients before you switch.
         </p>
         <p>
           See them all:{' '}
@@ -107,36 +106,36 @@ export default function SupplementPairsArticlePage() {
       <section className="mt-10">
         <h2 className="text-2xl font-bold tracking-tight">The pairs</h2>
         <p className="mt-1 text-sm font-medium text-muted-foreground">
-          Prices as of Nov 25, 2026
+          Prices as of Dec 18, 2026
         </p>
         <ul className="mt-4 list-disc space-y-3 pl-5 text-base leading-relaxed">
           <li>
             <strong>Creatine:</strong> Thorne Creatine Monohydrate ($0.49) → BulkSupplements
-            Creatine Monohydrate ($0.17, 100% match, 65% cheaper) and Nutricost Creatine Monohydrate
+            Creatine Monohydrate ($0.20, 100% match, 59% cheaper) and Nutricost Creatine Monohydrate
             ($0.22, 100% match, 55% cheaper).
           </li>
           <li>
             <strong>Probiotics:</strong> Seed DS-01 Daily Synbiotic ($2.00) → NOW Probiotic-10 (25
-            Billion CFU) ($0.25, 88% match, 88% cheaper) and Renew Life Ultimate Flora Extra Care 30B
-            ($0.73, 84% match, 64% cheaper).
+            Billion CFU) ($0.23, 88% match, 89% cheaper) and Renew Life Ultimate Flora Extra Care 30B
+            ($0.67, 84% match, 67% cheaper).
           </li>
           <li>
             <strong>Greens:</strong> Athletic Greens AG1 ($2.83) → Bloom Greens &amp; Superfoods
-            ($0.93, 78% match, 67% cheaper). Organifi Green Juice ($1.81) → Amazing Grass Greens
-            Blend ($0.75, 94% match, 59% cheaper).
+            ($1.17, 78% match, 59% cheaper). Organifi Green Juice ($1.81) → Amazing Grass Greens
+            Blend ($0.80, 94% match, 56% cheaper).
           </li>
           <li>
             <strong>Collagen:</strong> Vital Proteins Collagen Peptides ($1.14) → Sports Research
-            Collagen Peptides ($0.64, 95% match, 44% cheaper).
+            Collagen Peptides ($0.80, 95% match, 30% cheaper).
           </li>
           <li>
             <strong>Multivitamin:</strong> Thorne Basic Nutrients 2/Day ($1.20) → Pure Encapsulations
             O.N.E. Multivitamin ($0.83, 96% match, 31% cheaper).
           </li>
           <li>
-            <strong>Metabolic (category pair):</strong> Pendulum Metabolic Daily ($2.00) → Integrative
-            Therapeutics Berberine ($0.55, 73% cheaper). This is not a formula match. Pendulum is a
-            probiotic blend and Integrative Therapeutics is berberine, so compare the labels
+            <strong>Metabolic:</strong> Pendulum Metabolic Daily ($2.00) → Integrative Therapeutics
+            Berberine ($0.55, 90% label match, 73% cheaper). Different active ingredients: Pendulum
+            is a probiotic blend and Integrative Therapeutics is berberine, so compare labels
             closely.
           </li>
         </ul>
