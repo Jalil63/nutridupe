@@ -1,5 +1,10 @@
 import type { Metadata } from 'next';
-import { getBenchmarkBySlug, getAllBenchmarks, calculateSavings } from '@/lib/data';
+import {
+  getBenchmarkBySlug,
+  getAllBenchmarks,
+  calculateSavings,
+  getCostPerServing,
+} from '@/lib/data';
 import { notFound } from 'next/navigation';
 import { DupeCard } from '@/components/compare/dupe-card';
 
@@ -57,7 +62,9 @@ export default async function ComparisonPage({ params }: { params: any }) {
     notFound();
   }
 
-  const benchmarkServingCost = Number(benchmark.price_per_serving || 0);
+  const benchmarkServingCost =
+    getCostPerServing(benchmark.price, benchmark.servings_per_container) ??
+    Number(benchmark.price_per_serving || 0);
 
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -104,20 +111,23 @@ export default async function ComparisonPage({ params }: { params: any }) {
             dupe.match_percentage !== '';
           const matchPct: number | null = hasMatchScore ? Number(dupe.match_percentage) : null;
 
-          const dupeServingCost = Number(dupe.price_per_serving || 0);
-          const costServ = dupeServingCost.toFixed(2);
-
           const rawBottlePrice = dupe.price ?? dupe.retail_price;
-          const bottlePrice =
+          const bottlePriceNum =
             rawBottlePrice !== undefined && rawBottlePrice !== null && rawBottlePrice !== ''
-              ? Number(rawBottlePrice).toFixed(2)
-              : '29.99';
+              ? Number(rawBottlePrice)
+              : null;
+          const bottlePrice = bottlePriceNum !== null ? bottlePriceNum.toFixed(2) : '29.99';
 
           const rawServings = dupe.servings_per_container ?? dupe.servings;
           const servingsCount =
             rawServings !== undefined && rawServings !== null && Number(rawServings) > 0
               ? Number(rawServings)
               : 30;
+
+          const dupeServingCost =
+            getCostPerServing(bottlePriceNum, servingsCount) ??
+            Number(dupe.price_per_serving || 0);
+          const costServ = dupeServingCost.toFixed(2);
 
           const computedSavings =
             benchmarkServingCost > 0 && dupeServingCost > 0
