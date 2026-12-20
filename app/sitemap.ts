@@ -1,6 +1,8 @@
 import { MetadataRoute } from 'next';
 import { supabase } from '@/lib/supabase';
 
+export const dynamic = 'force-dynamic';
+
 const BASE_URL = 'https://www.nutridupe.com';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -49,17 +51,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     const { data: products, error } = await supabase
-      .from('products')
-      .select('slug, updated_at');
+  .from('products')
+  .select('slug, updated_at');
 
-    if (!error && products) {
-      productPages = products.map((product) => ({
-        url: `${BASE_URL}/compare/${product.slug}`,
-        lastModified: product.updated_at ? new Date(product.updated_at) : new Date(),
-        changeFrequency: 'weekly',
-        priority: 0.7,
-      }));
-    }
+if (error) {
+  console.error('Supabase sitemap query error:', error.message);
+} else if (products) {
+  productPages = products.map((product) => ({
+    url: `${BASE_URL}/compare/${product.slug}`,
+    lastModified: product.updated_at ? new Date(product.updated_at) : new Date(),
+    changeFrequency: 'weekly',
+    priority: 0.7,
+  }));
+}
   } catch (err) {
     console.error('Sitemap generation error fetching products:', err);
   }
