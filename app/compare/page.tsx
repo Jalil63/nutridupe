@@ -1,6 +1,8 @@
 import { getAllBenchmarks, getCostPerServing, formatCurrency } from '@/lib/data';
 import Link from 'next/link';
 import { Search } from 'lucide-react';
+import HowWeScoreBox from '@/components/HowWeScoreBox';
+import EmailSignupBox from '@/components/EmailSignupBox';
 
 export const dynamic = 'force-dynamic';
 
@@ -157,6 +159,12 @@ export default async function ComparePage({ searchParams }: ComparePageProps) {
           })}
         </div>
       )}
+
+      {/* Research-Only Methodology Trust Box */}
+      <HowWeScoreBox />
+
+      {/* Email Signup Box */}
+      <EmailSignupBox source="compare" />
     </div>
   );
 }
