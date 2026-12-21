@@ -5,6 +5,12 @@ export const dynamic = 'force-dynamic';
 
 const BASE_URL = 'https://www.nutridupe.com';
 
+// Add each new research guide slug here as one line
+const GUIDE_SLUGS = [
+  '4-daily-supplements-compared',
+  '9-supplements-guide', // replace with your exact live folder/URL slug
+];
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 1. Static core pages
   const staticPages: MetadataRoute.Sitemap = [
@@ -46,6 +52,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  {
+      url: `${BASE_URL}/research-methodology`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+  ]; // <-- End of staticPages
+
+  // 2. Research guide pages (ADD IT RIGHT HERE)
+  const guidePages: MetadataRoute.Sitemap = GUIDE_SLUGS.map((slug) => ({
+    url: `${BASE_URL}/research-guides/${slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }));
+
+  // 3. Fetch dynamic products from Supabase for comparison URLs
+  let productPages: MetadataRoute.Sitemap = [];
+    
   // 2. Fetch dynamic products from Supabase for comparison URLs
   let productPages: MetadataRoute.Sitemap = [];
 
@@ -69,5 +94,5 @@ if (error) {
   }
 
   // Combine static pages and dynamic database product pages
-  return [...staticPages, ...productPages];
+ return [...staticPages, ...guidePages, ...productPages];
 }
