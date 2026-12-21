@@ -52,15 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  {
-      url: `${BASE_URL}/research-methodology`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-  ]; // <-- End of staticPages
-
-  // 2. Research guide pages (ADD IT RIGHT HERE)
+  // 2. Research guide pages
   const guidePages: MetadataRoute.Sitemap = GUIDE_SLUGS.map((slug) => ({
     url: `${BASE_URL}/research-guides/${slug}`,
     lastModified: new Date(),
@@ -70,29 +62,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // 3. Fetch dynamic products from Supabase for comparison URLs
   let productPages: MetadataRoute.Sitemap = [];
-    
-  // 2. Fetch dynamic products from Supabase for comparison URLs
-  let productPages: MetadataRoute.Sitemap = [];
 
   try {
-   const { data: products, error } = await supabase
-  .from('products')
-  .select('slug');
+    const { data: products, error } = await supabase
+      .from('products')
+      .select('slug');
 
-if (error) {
-  console.error('Sitemap Supabase error:', error.message, error.code);
-} else if (products) {
-  productPages = products.map((product) => ({
-    url: `${BASE_URL}/compare/${product.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly',
-    priority: 0.7,
-  }));
-}
+    if (error) {
+      console.error('Sitemap Supabase error:', error.message, error.code);
+    } else if (products) {
+      productPages = products.map((product) => ({
+        url: `${BASE_URL}/compare/${product.slug}`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly',
+        priority: 0.7,
+      }));
+    }
   } catch (err) {
     console.error('Sitemap generation error fetching products:', err);
   }
 
-  // Combine static pages and dynamic database product pages
- return [...staticPages, ...guidePages, ...productPages];
+  // Combine static pages, research guides, and dynamic product pages
+  return [...staticPages, ...guidePages, ...productPages];
 }
