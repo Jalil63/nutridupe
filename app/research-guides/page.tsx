@@ -1,5 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
+import HowWeScoreBox from '@/components/HowWeScoreBox';
+import EmailSignupBox from '@/components/EmailSignupBox';
 
 export default function ResearchGuidesIndex() {
   return (
@@ -89,7 +91,7 @@ export default function ResearchGuidesIndex() {
               <span>Nov 25, 2026</span>
             </div>
             <h3 className="text-lg font-bold text-slate-900 group-hover:text-emerald-600 transition-colors mb-2">
-              9 Supplement Pairs Compared: Up to 88% Cheaper per Serving
+              9 Supplement Pairs Compared: Up to 89% Cheaper per Serving
             </h3>
             <p className="text-slate-600 text-sm mb-4">
               Side-by-side label match scores, category pair notes, and per-serving pricing across 16 listed products on NutriDupe.
@@ -239,6 +241,12 @@ export default function ResearchGuidesIndex() {
         </Link>
 
       </div>
+
+      {/* Research-Only Methodology Trust Box */}
+      <HowWeScoreBox />
+
+      {/* Email Signup Box */}
+      <EmailSignupBox source="research-guides" />
     </div>
   );
 }
