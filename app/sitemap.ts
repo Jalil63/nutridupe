@@ -8,7 +8,7 @@ const BASE_URL = 'https://www.nutridupe.com';
 // Add each new research guide slug here as one line
 const GUIDE_SLUGS = [
   '4-daily-supplements-compared',
-  '9-supplements-guide', // replace with your exact live folder/URL slug
+  '9-supplement-pairs-compared', // replace with your exact live folder/URL slug
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
