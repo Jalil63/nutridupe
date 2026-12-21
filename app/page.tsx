@@ -1,8 +1,11 @@
+import Link from 'next/link';
 import { getCategories, getBenchmarks } from '@/lib/data';
 import { HomeSearch } from '@/components/home/home-search';
 import { CategoryPills } from '@/components/home/category-pills';
 import { BenchmarkCard } from '@/components/home/benchmark-card';
 import { HowItWorksSection } from '@/components/home/HowItWorksSection';
+import HowWeScoreBox from '@/components/HowWeScoreBox';
+import EmailSignupBox from '@/components/EmailSignupBox';
 import { ShieldCheck, FlaskConical, DollarSign, TrendingDown } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -31,16 +34,30 @@ export default async function HomePage() {
           <div className="mx-auto max-w-3xl text-center">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
               <ShieldCheck className="h-4 w-4" />
-              Label-Audited Benchmarks & Testing Claims Review
+              Free Label-Match &amp; Price-per-Serving Audits — No Paywall
             </div>
             <h1 className="text-balance text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              Evaluate <span className="text-primary">formula transparency</span> & active ingredient equivalence
+              Compare <span className="text-primary">supplement labels</span> &amp; pay less per serving
             </h1>
             <p className="mt-6 text-balance text-lg text-muted-foreground">
-              Compare premium brand-name wellness products with label-audited alternatives by reviewing active dosages, brand testing claims, and cost-per-serving efficiency.
+              Side-by-side audits of premium wellness brands vs. affordable alternatives—comparing active ingredients, doses, brand testing claims, and exact cost per serving.
             </p>
             <div className="mt-8">
               <HomeSearch />
+            </div>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+              <Link
+                href="/compare"
+                className="font-semibold text-primary underline underline-offset-4 hover:opacity-80"
+              >
+                Browse all comparisons →
+              </Link>
+              <Link
+                href="/research-methodology"
+                className="font-medium hover:text-foreground transition"
+              >
+                How we score (research-only)
+              </Link>
             </div>
           </div>
         </div>
@@ -89,18 +106,36 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* Research-Only Methodology Trust Box */}
+      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <HowWeScoreBox />
+      </section>
+
       {/* Ad Slot */}
-      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <section className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <AdSlot label="Advertisement" />
       </section>
 
       {/* Interactive How It Works & Modal Section */}
       <HowItWorksSection />
+
+      {/* Email Signup Box */}
+      <section className="mx-auto w-full max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
+        <EmailSignupBox source="homepage" />
+      </section>
     </div>
   );
 }
 
-function StatCard({ icon: Icon, label, value }: { icon: React.ComponentType<{ className?: string }>; label: string; value: string }) {
+function StatCard({
+  icon: Icon,
+  label,
+  value,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  label: string;
+  value: string;
+}) {
   return (
     <div className="flex items-center gap-3">
       <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -117,7 +152,9 @@ function StatCard({ icon: Icon, label, value }: { icon: React.ComponentType<{ cl
 function AdSlot({ label }: { label: string }) {
   return (
     <div className="flex min-h-[90px] items-center justify-center rounded-lg border border-dashed border-border bg-muted/50">
-      <span className="text-xs uppercase tracking-wider text-muted-foreground">{label} — Google AdSense</span>
+      <span className="text-xs uppercase tracking-wider text-muted-foreground">
+        {label} — Google AdSense
+      </span>
     </div>
   );
 }
