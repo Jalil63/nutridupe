@@ -50,17 +50,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let productPages: MetadataRoute.Sitemap = [];
 
   try {
-    const { data: products, error } = await supabase
+   const { data: products, error } = await supabase
   .from('products')
-  .select('slug, updated_at');
+  .select('slug');
 
 if (error) {
   console.error('Sitemap Supabase error:', error.message, error.code);
-} else {
-  console.log('Sitemap products returned:', products?.length ?? 0);
-  productPages = (products ?? []).map((product) => ({
+} else if (products) {
+  productPages = products.map((product) => ({
     url: `${BASE_URL}/compare/${product.slug}`,
-    lastModified: product.updated_at ? new Date(product.updated_at) : new Date(),
+    lastModified: new Date(),
     changeFrequency: 'weekly',
     priority: 0.7,
   }));
