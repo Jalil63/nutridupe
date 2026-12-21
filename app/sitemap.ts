@@ -55,9 +55,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   .select('slug, updated_at');
 
 if (error) {
-  console.error('Supabase sitemap query error:', error.message);
-} else if (products) {
-  productPages = products.map((product) => ({
+  console.error('Sitemap Supabase error:', error.message, error.code);
+} else {
+  console.log('Sitemap products returned:', products?.length ?? 0);
+  productPages = (products ?? []).map((product) => ({
     url: `${BASE_URL}/compare/${product.slug}`,
     lastModified: product.updated_at ? new Date(product.updated_at) : new Date(),
     changeFrequency: 'weekly',
