@@ -74,10 +74,11 @@ export default function SupplementPairsArticlePage() {
           identical formula, so check the ingredients before you switch.
         </p>
         <p>
-          See them all:{' '}
+          Explore all comparisons on{' '}
           <Link href="/compare" className="font-medium text-primary underline">
             nutridupe.com/compare
           </Link>
+          .
         </p>
       </div>
 
@@ -93,12 +94,12 @@ export default function SupplementPairsArticlePage() {
           </li>
           <li>
             <strong>Match score:</strong> how closely an alternative&apos;s active ingredients and
-            doses line up with the benchmark. It compares labels, not how a product was made or
-            tested.
+            doses line up with the benchmark. It compares labels, not manufacturing processes or
+            third-party lab testing.
           </li>
           <li>
-            <strong>Our sources:</strong> labels, brand quality and testing claims, and listed
-            prices. We do not buy or lab-test every product.
+            <strong>Our sources:</strong> Supplement Facts labels, published brand quality and
+            testing claims, and listed retail prices.
           </li>
         </ul>
       </section>
@@ -106,7 +107,7 @@ export default function SupplementPairsArticlePage() {
       <section className="mt-10">
         <h2 className="text-2xl font-bold tracking-tight">The pairs</h2>
         <p className="mt-1 text-sm font-medium text-muted-foreground">
-          Prices as of Dec 18, 2026
+          Prices as of December 18, 2026
         </p>
         <ul className="mt-4 list-disc space-y-3 pl-5 text-base leading-relaxed">
           <li>
@@ -134,9 +135,9 @@ export default function SupplementPairsArticlePage() {
           </li>
           <li>
             <strong>Metabolic:</strong> Pendulum Metabolic Daily ($2.00) → Integrative Therapeutics
-            Berberine ($0.55, 90% label match, 73% cheaper). Different active ingredients: Pendulum
-            is a probiotic blend and Integrative Therapeutics is berberine, so compare labels
-            closely.
+            Berberine ($0.55, 90% label match, 73% cheaper). Note: Pendulum is a probiotic blend
+            while Integrative Therapeutics is a berberine formula, so compare Supplement Facts
+            labels directly.
           </li>
         </ul>
         <p className="mt-4 text-base leading-relaxed">
@@ -146,22 +147,14 @@ export default function SupplementPairsArticlePage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-2xl font-bold tracking-tight">What we fixed</h2>
+        <h2 className="text-2xl font-bold tracking-tight">Recent catalog update</h2>
         <p className="mt-3 text-base leading-relaxed">
-          Some product buttons used to send you to search results instead of the product page. We
-          fixed that and hid 11 listings without a working product link. 16 products are left on the
-          site.
-        </p>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="text-2xl font-bold tracking-tight">What&apos;s next</h2>
-        <p className="mt-3 text-base leading-relaxed">
-          We have no pairs yet for Sleep, Stress/Cortisol, Nootropics or Longevity. Which should we
-          check first? Reply with one word.
+          All outbound product links now point directly to their corresponding product pages. Eleven
+          listings without direct product links were removed, leaving 16 active products in the
+          current directory.
         </p>
         <p className="mt-4 text-base leading-relaxed">
-          Full list:{' '}
+          Browse the full directory:{' '}
           <Link href="/compare" className="font-medium text-primary underline">
             nutridupe.com/compare
           </Link>
