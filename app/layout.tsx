@@ -42,7 +42,7 @@ export default function RootLayout({
         {/* Top Header */}
         <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/95 backdrop-blur-lg">
           <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-            {/* Logo */}
+            {/* Logo (Links to Home) */}
             <Link href="/" className="flex items-center transition-opacity hover:opacity-85 py-1">
               <Image
                 src="/nutridupe-logo.svg"
@@ -54,23 +54,29 @@ export default function RootLayout({
               />
             </Link>
 
-            {/* Desktop Navigation Links */}
-            <nav className="hidden items-center gap-6 md:flex">
-              <Link href="/" className="text-sm font-medium text-gray-600 hover:text-emerald-600 transition">Home</Link>
-              <Link href="/compare" className="text-sm font-medium text-gray-600 hover:text-emerald-600 transition">Compare</Link>
-              <Link href="/categories" className="text-sm font-medium text-gray-600 hover:text-emerald-600 transition">Categories</Link>
-              <Link href="/about" className="text-sm font-medium text-gray-600 hover:text-emerald-600 transition">About</Link>
-              <Link href="/research-guides" className="text-sm font-medium text-gray-600 hover:text-emerald-600 transition">Research Guides</Link>
-              <Link href="/research-methodology" className="text-sm font-medium text-gray-600 hover:text-emerald-600 transition">Methodology</Link>
+            {/* Streamlined Desktop Navigation (4 buyer-focused links) */}
+            <nav className="hidden items-center gap-7 md:flex">
+              <Link href="/compare" className="text-sm font-medium text-gray-700 hover:text-emerald-600 transition">
+                Compare
+              </Link>
+              <Link href="/categories" className="text-sm font-medium text-gray-700 hover:text-emerald-600 transition">
+                Categories
+              </Link>
+              <Link href="/research-guides" className="text-sm font-medium text-gray-700 hover:text-emerald-600 transition">
+                Research Guides
+              </Link>
+              <Link href="/research-methodology" className="text-sm font-medium text-gray-700 hover:text-emerald-600 transition">
+                How We Score
+              </Link>
             </nav>
 
-            {/* Desktop Right Action */}
+            {/* Desktop Primary CTA (Fixed to /compare) */}
             <div className="hidden items-center md:flex">
               <Link
-                href="/compare-formulas"
+                href="/compare"
                 className="px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-md shadow-sm transition"
               >
-                🔍 Compare Formulas
+                Browse Comparisons
               </Link>
             </div>
 
@@ -82,14 +88,25 @@ export default function RootLayout({
                 </svg>
               </summary>
               <div className="fixed left-0 right-0 top-16 w-full bg-white border-b border-gray-200 shadow-2xl p-5 flex flex-col gap-3 z-50 animate-in fade-in slide-in-from-top-2">
-                <Link href="/" className="text-sm font-semibold text-gray-800 hover:text-emerald-600 py-2 border-b border-gray-100">Home</Link>
-                <Link href="/compare" className="text-sm font-semibold text-gray-800 hover:text-emerald-600 py-2 border-b border-gray-100">Compare</Link>
-                <Link href="/categories" className="text-sm font-semibold text-gray-800 hover:text-emerald-600 py-2 border-b border-gray-100">Categories</Link>
-                <Link href="/about" className="text-sm font-semibold text-gray-800 hover:text-emerald-600 py-2 border-b border-gray-100">About</Link>
-                <Link href="/research-guides" className="text-sm font-semibold text-gray-800 hover:text-emerald-600 py-2 border-b border-gray-100">Research Guides</Link>
-                <Link href="/research-methodology" className="text-sm font-semibold text-gray-800 hover:text-emerald-600 py-2">Methodology</Link>
+                <Link href="/compare" className="text-sm font-semibold text-gray-800 hover:text-emerald-600 py-2 border-b border-gray-100">
+                  Compare
+                </Link>
+                <Link href="/categories" className="text-sm font-semibold text-gray-800 hover:text-emerald-600 py-2 border-b border-gray-100">
+                  Categories
+                </Link>
+                <Link href="/research-guides" className="text-sm font-semibold text-gray-800 hover:text-emerald-600 py-2 border-b border-gray-100">
+                  Research Guides
+                </Link>
+                <Link href="/research-methodology" className="text-sm font-semibold text-gray-800 hover:text-emerald-600 py-2 border-b border-gray-100">
+                  How We Score
+                </Link>
+                <Link href="/about" className="text-sm font-semibold text-gray-600 hover:text-emerald-600 py-2">
+                  About
+                </Link>
                 <div className="pt-3 flex flex-col gap-2">
-                  <Link href="/compare-formulas" className="text-xs font-semibold text-center py-2.5 bg-emerald-600 text-white rounded-lg shadow-sm">🔍 Compare Formulas</Link>
+                  <Link href="/compare" className="text-xs font-semibold text-center py-2.5 bg-emerald-600 text-white rounded-lg shadow-sm">
+                    Browse Comparisons
+                  </Link>
                 </div>
               </div>
             </details>
@@ -126,9 +143,9 @@ export default function RootLayout({
                   <li><Link href="/" className="hover:text-white transition">Home</Link></li>
                   <li><Link href="/compare" className="hover:text-white transition">Compare</Link></li>
                   <li><Link href="/categories" className="hover:text-white transition">Categories</Link></li>
-                  <li><Link href="/about" className="hover:text-white transition">About</Link></li>
                   <li><Link href="/research-guides" className="hover:text-white transition">Research Guides</Link></li>
-                  <li><Link href="/research-methodology" className="hover:text-white transition">Methodology</Link></li>
+                  <li><Link href="/research-methodology" className="hover:text-white transition">How We Score</Link></li>
+                  <li><Link href="/about" className="hover:text-white transition">About</Link></li>
                 </ul>
               </div>
 
