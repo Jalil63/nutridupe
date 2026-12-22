@@ -52,7 +52,9 @@ export function DupeCard({ type, data }: ProductCardProps) {
         </div>
 
         <h3 className="text-xl font-bold text-slate-900 mb-2">{data.name}</h3>
-        <p className="text-sm text-slate-600 mb-4">Target active formulation established from clinical literature.</p>
+        <p className="text-sm text-slate-600 mb-4">
+          Target active formulation established from label specifications and published literature.
+        </p>
 
         <div className="grid grid-cols-2 gap-4 pt-3 border-t border-slate-200 text-sm">
           <div>
@@ -70,8 +72,8 @@ export function DupeCard({ type, data }: ProductCardProps) {
 
   const hasMatchScore =
     !data.isCategoryPair &&
-    data.activeMatchPercentage !== null &&
-    data.activeMatchPercentage !== undefined;
+    typeof data.activeMatchPercentage === 'number' &&
+    data.activeMatchPercentage > 0;
 
   const hasSubScores =
     hasMatchScore &&
@@ -90,7 +92,7 @@ export function DupeCard({ type, data }: ProductCardProps) {
     getCostPerServing(retailNum, data.servings) ?? parseNumeric(data.costPerServing);
   const savingsNum = parseNumeric(data.savingsVsBenchmark);
 
-  // 2. Third-Party Dupe Card
+  // 2. Third-Party Dupe / Category Pair Card
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow">
       <div className="flex justify-between items-start gap-3 mb-2">
@@ -108,13 +110,13 @@ export function DupeCard({ type, data }: ProductCardProps) {
             <div className="text-xs text-slate-500">Active Match</div>
           </div>
         ) : (
-          <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 shrink-0">
-            90% Label Match
+          <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 shrink-0">
+            Category Pair
           </span>
         )}
       </div>
 
-      {/* Sub-Score Transparency Bar (for formula matches) or Label Match Note */}
+      {/* Sub-Score Transparency Bar (for formula matches) or Category Pair Note */}
       {hasSubScores && data.subScores ? (
         <div className="bg-slate-50 rounded-lg p-2.5 my-3 text-xs font-medium text-slate-700 flex flex-wrap gap-x-4 gap-y-1 border border-slate-100">
           <span>
@@ -137,8 +139,8 @@ export function DupeCard({ type, data }: ProductCardProps) {
           )}
         </div>
       ) : (
-        <div className="bg-emerald-50/60 rounded-lg p-2.5 my-3 text-xs text-slate-700 border border-emerald-100">
-          <strong className="text-slate-900">90% label match with benchmark reference.</strong> The active ingredients differ from the benchmark, so compare serving sizes, capsule counts, and the Supplement Facts label before choosing, and consult a doctor if taking medication.
+        <div className="bg-amber-50/60 rounded-lg p-2.5 my-3 text-xs text-slate-700 border border-amber-100">
+          <strong className="text-slate-900">Category pair — not a substitute.</strong> Active ingredients differ from the benchmark formula. Compare Supplement Facts labels, serving sizes, and certifications independently, and consult a healthcare professional if taking medication.
         </div>
       )}
 
@@ -147,8 +149,8 @@ export function DupeCard({ type, data }: ProductCardProps) {
         <div>
           <span className="text-slate-900 font-bold">
             ${computedCostPerServing !== null
-  ? (Math.round((computedCostPerServing + Number.EPSILON) * 100) / 100).toFixed(2)
-  : cleanPrice(data.costPerServing)}
+              ? (Math.round((computedCostPerServing + Number.EPSILON) * 100) / 100).toFixed(2)
+              : cleanPrice(data.costPerServing)}
           </span>
           <span className="text-slate-500 text-xs">
             {' '}
