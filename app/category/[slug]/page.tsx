@@ -23,10 +23,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 
   return {
-    title: `${categoryName} Supplement Alternatives & Dupes | NutriDupe`,
+    title: `${categoryName} Supplement Comparisons | NutriDupe`,
     description:
       category?.description ||
-      `Compare clinically equivalent, cGMP-certified alternatives in ${categoryName}. View ingredient matches, bioavailability scores, and price savings.`,
+      `Compare label disclosures, active ingredient dosages, third-party certifications, and price per serving in ${categoryName}.`,
+    alternates: {
+      canonical: `/category/${slug}`,
+    },
   };
 }
 
@@ -101,8 +104,39 @@ export default async function CategoryPage({ params }: PageProps) {
     benchmarks.map((b: any) => [b.id, Number(b.price_per_serving || 0)])
   );
 
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://www.nutridupe.com/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Categories',
+        item: 'https://www.nutridupe.com/categories',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: category.name,
+        item: `https://www.nutridupe.com/category/${slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      {/* Structured Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+
       {/* Breadcrumb Navigation */}
       <nav className="mb-6 text-xs font-medium text-gray-500">
         <Link href="/" className="hover:text-emerald-600 transition">
@@ -125,7 +159,7 @@ export default async function CategoryPage({ params }: PageProps) {
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-emerald-100/80">
           {category.description ||
-            'Compare formula match percentages, price per serving, and verified active ingredient profiles for top products in this tier.'}
+            'Compare disclosed label ingredients, price per serving, and third-party certification status for products in this category.'}
         </p>
       </div>
 
@@ -188,15 +222,19 @@ export default async function CategoryPage({ params }: PageProps) {
             </section>
           )}
 
-          {/* Formulation-Matched Dupes in This Category */}
+          {/* Alternative Formulas in This Category */}
           {dupes.length > 0 && (
             <section>
               <h2 className="text-xl font-bold text-gray-900 mb-4">
-                Formulation-Matched Dupes ({dupes.length})
+                Compared Alternatives ({dupes.length})
               </h2>
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {dupes.map((dupe: any) => {
-                  const matchPct = dupe.match_percentage || 90;
+                  const hasValidMatch =
+                    typeof dupe.match_percentage === 'number' &&
+                    dupe.match_percentage > 0;
+                  const matchPct = hasValidMatch ? dupe.match_percentage : null;
+
                   const dupeServingCost = Number(dupe.price_per_serving || 0);
                   const benchmarkServingCost =
                     (dupe.benchmark_id && benchmarkCostMap.get(dupe.benchmark_id)) || 0;
@@ -222,23 +260,33 @@ export default async function CategoryPage({ params }: PageProps) {
                       key={dupe.id}
                       className="flex flex-col justify-between bg-white rounded-xl shadow-sm border border-gray-200 p-6"
                     >
-                      <DupeCard
-                        type="dupe"
-                        data={{
-                          brandName: dupe.brand_name || 'Third-Party Brand',
-                          productName: dupe.name || 'Alternative Formula',
-                          activeMatchPercentage: matchPct,
-                          subScores: dupe.sub_scores || {
-                            overlap: matchPct,
-                            dosageVariance: 0,
-                            bioavailabilityGrade: 5,
-                          },
-                          costPerServing: dupeServingCost.toFixed(2),
-                          retailPrice: bottlePrice,
-                          servings: servingsCount,
-                          savingsVsBenchmark: String(computedSavings),
-                        }}
-                      />
+                      <div>
+                        {!hasValidMatch && (
+                          <div className="mb-3">
+                            <span className="inline-flex items-center rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
+                              Category pair — not a substitute
+                            </span>
+                          </div>
+                        )}
+
+                        <DupeCard
+                          type="dupe"
+                          data={{
+                            brandName: dupe.brand_name || 'Third-Party Brand',
+                            productName: dupe.name || 'Alternative Formula',
+                            activeMatchPercentage: matchPct,
+                            subScores: dupe.sub_scores || {
+                              overlap: matchPct,
+                              dosageVariance: 0,
+                              bioavailabilityGrade: 5,
+                            },
+                            costPerServing: dupeServingCost.toFixed(2),
+                            retailPrice: bottlePrice,
+                            servings: servingsCount,
+                            savingsVsBenchmark: String(computedSavings),
+                          }}
+                        />
+                      </div>
                       <div className="mt-6 pt-4 border-t border-gray-100">
                         <a
                           href={`/go/${dupe.slug}`}
@@ -246,7 +294,7 @@ export default async function CategoryPage({ params }: PageProps) {
                           rel="sponsored nofollow"
                           className="w-full inline-block text-center bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-sm py-2 px-4 rounded-lg transition"
                         >
-                          View Deal & Details →
+                          View Deal &amp; Details →
                         </a>
                         <p className="mt-2 text-[11px] text-slate-400 text-center">
                           Affiliate link: NutriDupe earns a commission on qualifying purchases.
