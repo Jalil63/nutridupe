@@ -8,12 +8,15 @@ const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-VQ0V4P
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.nutridupe.com'),
+  alternates: {
+    canonical: '/',
+  },
   title: {
     default: 'NutriDupe — Compare & Find Affordable Supplement Alternatives',
     template: '%s | NutriDupe',
   },
   description:
-    'NutriDupe is a research-driven supplement comparison and education platform helping health-conscious consumers evaluate formula transparency, active ingredient dosages, cGMP compliance, and third-party lab testing across leading wellness brands.',
+    'Research-driven supplement comparison platform. Compare active ingredient dosages, cGMP compliance, third-party testing, and price per serving.',
   openGraph: {
     type: 'website',
     locale: 'en_US',
@@ -31,6 +34,26 @@ export const metadata: Metadata = {
   },
 };
 
+const siteJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://www.nutridupe.com/#organization',
+      name: 'NutriDupe',
+      url: 'https://www.nutridupe.com',
+      logo: 'https://www.nutridupe.com/nutridupe-logo.svg',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://www.nutridupe.com/#website',
+      url: 'https://www.nutridupe.com',
+      name: 'NutriDupe',
+      publisher: { '@id': 'https://www.nutridupe.com/#organization' },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -39,6 +62,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased bg-slate-50 text-gray-900 min-h-screen flex flex-col">
+        {/* Sitewide Structured Data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
+        />
+
         {/* Top Header */}
         <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/95 backdrop-blur-lg">
           <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -155,11 +184,8 @@ export default function RootLayout({
                 <ul className="space-y-2">
                   <li><Link href="/terms" className="hover:text-white transition">Terms of Service</Link></li>
                   <li><Link href="/privacy" className="hover:text-white transition">Privacy Policy</Link></li>
-                  <li>
-                    <a href="mailto:hello@nutridupe.com" className="hover:text-white transition">
-                      Contact Us
-                    </a>
-                  </li>
+                  <li><Link href="/disclosure" className="hover:text-white transition">Affiliate Disclosure</Link></li>
+                  <li><Link href="/contact" className="hover:text-white transition">Contact Us</Link></li>
                 </ul>
               </div>
             </div>
