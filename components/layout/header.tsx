@@ -45,6 +45,7 @@ export function Header() {
           <NavLink href="/">Home</NavLink>
           <NavLink href="/compare">Compare</NavLink>
           <NavLink href="/categories">Categories</NavLink>
+          <NavLink href="/glp-1">GLP-1 Nutrition</NavLink>
           <NavLink href="/about">About</NavLink>
           <NavLink href="/blog">Research Guides</NavLink>
           <NavLink href="/research-methodology">Methodology</NavLink>
@@ -80,6 +81,7 @@ export function Header() {
             <MobileLink href="/" onClick={() => setMobileOpen(false)}>Home</MobileLink>
             <MobileLink href="/compare" onClick={() => setMobileOpen(false)}>Compare</MobileLink>
             <MobileLink href="/categories" onClick={() => setMobileOpen(false)}>Categories</MobileLink>
+            <MobileLink href="/glp-1" onClick={() => setMobileOpen(false)}>GLP-1 Nutrition</MobileLink>
             <MobileLink href="/about" onClick={() => setMobileOpen(false)}>About</MobileLink>
             <MobileLink href="/blog" onClick={() => setMobileOpen(false)}>Research Guides</MobileLink>
             <MobileLink href="/research-methodology" onClick={() => setMobileOpen(false)}>Research Methodology</MobileLink>
