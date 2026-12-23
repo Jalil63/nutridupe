@@ -44,14 +44,32 @@ export default async function Glp1MicronutrientsPage() {
       prevLink={{ href: '/glp-1/electrolytes', label: 'Electrolytes' }}
       nextLink={{ href: '/glp-1', label: 'Back to GLP-1 Hub' }}
       methodology={
-        <>
-          <p>
-            <strong>Cost per serving</strong> divides baseline retail container pricing by the full serving count listed on the Supplement Facts panel.
-          </p>
-          <p>
-            <strong>Iron and lab-guided dosing:</strong> Daily multivitamins vary significantly in Vitamin D3, B12, and iron levels. Confirm any iron or high-dose vitamin supplementation with your prescriber based on blood work.
-          </p>
-        </>
+        <div className="space-y-3">
+          <div>
+            <p className="font-semibold text-slate-900">
+              1. Cost per Serving (Normalized Price)
+            </p>
+            <p className="mt-0.5">
+              Formula:{' '}
+              <code className="rounded bg-slate-200/70 px-1.5 py-0.5 text-[11px] font-mono text-slate-800">
+                retail_price / servings_per_container
+              </code>
+            </p>
+            <p className="mt-1 text-slate-500">
+              Example: A $18.00 bottle with 60 daily servings costs $18.00 / 60 ={' '}
+              <strong>$0.30</strong> per serving. All prices reflect baseline retail snapshots stored in the NutriDupe database.
+            </p>
+          </div>
+
+          <div>
+            <p className="font-semibold text-slate-900">
+              2. Iron and Lab-Guided Dosing
+            </p>
+            <p className="mt-0.5 text-slate-500">
+              Daily multivitamins vary significantly in Vitamin D3, B12, and iron levels. Confirm any iron or high-dose vitamin supplementation with your prescriber based on blood work.
+            </p>
+          </div>
+        </div>
       }
     >
       <section className="space-y-3">
