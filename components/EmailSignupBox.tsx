@@ -11,7 +11,7 @@ interface EmailSignupBoxProps {
 export default function EmailSignupBox({
   source = 'website',
   heading = 'Get Free Supplement Label Audits',
-  subtext = 'Join readers getting new price-per-serving comparisons and label-match cheat sheets—free, no paywall.',
+  subtext = 'Join readers getting new price-per-serving comparisons and label-match cheat sheets (free, no paywall).',
 }: EmailSignupBoxProps) {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
