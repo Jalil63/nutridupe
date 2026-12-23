@@ -47,14 +47,32 @@ export default async function Glp1FiberPage() {
       prevLink={{ href: '/glp-1/shakes', label: 'RTD Protein Shakes' }}
       nextLink={{ href: '/glp-1/electrolytes', label: 'Electrolytes' }}
       methodology={
-        <>
-          <p>
-            <strong>Cost per 5 g of fiber</strong> normalizes different tub sizes, scoop weights, and serving counts using baseline retail pricing stored in the NutriDupe database.
-          </p>
-          <p>
-            <strong>Fiber tolerance:</strong> Soluble and prebiotic fibers behave differently during digestion. Introduce supplemental fiber gradually with adequate fluids and confirm dosage with your clinician.
-          </p>
-        </>
+        <div className="space-y-3">
+          <div>
+            <p className="font-semibold text-slate-900">
+              1. Cost per 5 g of Fiber (Normalized Price)
+            </p>
+            <p className="mt-0.5">
+              Formula:{' '}
+              <code className="rounded bg-slate-200/70 px-1.5 py-0.5 text-[11px] font-mono text-slate-800">
+                (retail_price / servings_per_container) * (5 / fiber_g)
+              </code>
+            </p>
+            <p className="mt-1 text-slate-500">
+              Example: A $15.00 container with 30 servings (5 g fiber each) costs ($15.00 / 30) * (5 / 5) ={' '}
+              <strong>$0.50</strong> per 5 g of fiber. This normalizes different tub sizes, scoop weights, and serving counts onto one fair benchmark using baseline retail snapshots in the NutriDupe database.
+            </p>
+          </div>
+
+          <div>
+            <p className="font-semibold text-slate-900">
+              2. Fiber Tolerance Note
+            </p>
+            <p className="mt-0.5 text-slate-500">
+              Soluble and prebiotic fibers behave differently during digestion. Introduce supplemental fiber gradually with adequate fluids and confirm dosage with your clinician.
+            </p>
+          </div>
+        </div>
       }
     >
       <section className="space-y-3">
