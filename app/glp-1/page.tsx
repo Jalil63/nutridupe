@@ -128,7 +128,8 @@ export default function Glp1HubPage() {
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-emerald-100/80 leading-relaxed">
           When daily calorie intake drops, every gram of protein, fiber, and sodium counts.
-          We audit commodity nutrition labels—no proprietary blends, no drug-replacement claims—ranked by measurable density and cost per serving.
+          We audit commodity nutrition labels (no proprietary blends and no drug-replacement claims), ranked by measurable density and cost per serving.
+          
         </p>
       </header>
 
