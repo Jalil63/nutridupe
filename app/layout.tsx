@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   title: {
-    default: 'NutriDupe — Compare & Find Affordable Supplement Alternatives',
+    default: 'NutriDupe: Compare & Find Affordable Supplement Alternatives',
     template: '%s | NutriDupe',
   },
   description:
@@ -22,13 +22,13 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://www.nutridupe.com',
     siteName: 'NutriDupe',
-    title: 'NutriDupe — Compare & Find Affordable Supplement Alternatives',
+    title: 'NutriDupe: Compare & Find Affordable Supplement Alternatives',
     description:
       'Independent supplement comparison platform providing active ingredient analysis, match scoring, and value-per-serving breakdowns.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'NutriDupe — Compare & Find Affordable Supplement Alternatives',
+    title: 'NutriDupe: Compare & Find Affordable Supplement Alternatives',
     description:
       'Independent supplement comparison platform providing active ingredient analysis, match scoring, and value-per-serving breakdowns.',
   },
@@ -91,6 +91,9 @@ export default function RootLayout({
               <Link href="/categories" className="text-sm font-medium text-gray-700 hover:text-emerald-600 transition">
                 Categories
               </Link>
+              <Link href="/glp-1" className="text-sm font-semibold text-emerald-700 hover:text-emerald-800 transition">
+                GLP-1 Hub
+              </Link>
               <Link href="/research-guides" className="text-sm font-medium text-gray-700 hover:text-emerald-600 transition">
                 Research Guides
               </Link>
@@ -122,6 +125,9 @@ export default function RootLayout({
                 </Link>
                 <Link href="/categories" className="text-sm font-semibold text-gray-800 hover:text-emerald-600 py-2 border-b border-gray-100">
                   Categories
+                </Link>
+                <Link href="/glp-1" className="text-sm font-semibold text-emerald-700 hover:text-emerald-800 py-2 border-b border-gray-100">
+                  GLP-1 Hub
                 </Link>
                 <Link href="/research-guides" className="text-sm font-semibold text-gray-800 hover:text-emerald-600 py-2 border-b border-gray-100">
                   Research Guides
@@ -172,6 +178,7 @@ export default function RootLayout({
                   <li><Link href="/" className="hover:text-white transition">Home</Link></li>
                   <li><Link href="/compare" className="hover:text-white transition">Compare</Link></li>
                   <li><Link href="/categories" className="hover:text-white transition">Categories</Link></li>
+                  <li><Link href="/glp-1" className="hover:text-white transition">GLP-1 Hub</Link></li>
                   <li><Link href="/research-guides" className="hover:text-white transition">Research Guides</Link></li>
                   <li><Link href="/research-methodology" className="hover:text-white transition">How We Score</Link></li>
                   <li><Link href="/about" className="hover:text-white transition">About</Link></li>
