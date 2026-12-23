@@ -34,13 +34,13 @@ export default async function HomePage() {
           <div className="mx-auto max-w-3xl text-center">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
               <ShieldCheck className="h-4 w-4" />
-              Free Label-Match &amp; Price-per-Serving Audits — No Paywall
+              Free Label-Match &amp; Price-per-Serving Audits (No Paywall)
             </div>
             <h1 className="text-balance text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
               Compare <span className="text-primary">supplement labels</span> &amp; pay less per serving
             </h1>
             <p className="mt-6 text-balance text-lg text-muted-foreground">
-              Side-by-side audits of premium wellness brands vs. affordable alternatives—comparing active ingredients, doses, brand testing claims, and exact cost per serving.
+              Side-by-side audits of premium wellness brands vs. affordable alternatives, comparing active ingredients, doses, brand testing claims, and exact cost per serving.
             </p>
             <div className="mt-8">
               <HomeSearch />
@@ -153,7 +153,7 @@ function AdSlot({ label }: { label: string }) {
   return (
     <div className="flex min-h-[90px] items-center justify-center rounded-lg border border-dashed border-border bg-muted/50">
       <span className="text-xs uppercase tracking-wider text-muted-foreground">
-        {label} — Google AdSense
+        {label} · Google AdSense
       </span>
     </div>
   );
