@@ -1,177 +1,64 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Glp1SpokeLayout } from '@/components/glp1/spoke-layout';
+import {
+  getGlp1SkusByCategory,
+  calcCostPerServing,
+} from '@/lib/glp1-data';
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: 'Electrolytes for GLP-1 Nutrition: Sodium, Sugar & Cost Comparison | NutriDupe',
+  title: 'Electrolytes for GLP-1 Nutrition: Label & Cost Comparison | NutriDupe',
   description:
-    'Compare electrolyte drink mixes by sodium, potassium, magnesium, added sugar, sweeteners, and exact cost per serving.',
+    'Compare electrolyte powders and stick packs by sodium, potassium, magnesium, added sugar, sweetener, testing claims, and exact cost per serving.',
   alternates: {
     canonical: '/glp-1/electrolytes',
   },
 };
 
-interface ElectrolyteRow {
-  brand: string;
-  product: string;
-  format: 'Stick Pack' | 'Tub / Scoop' | 'Tablet';
-  sodiumMg: number;
-  potassiumMg: number;
-  magnesiumMg: number;
-  addedSugarG: number;
-  sweetener: string;
-  retailPrice: number;
-  servingsPerContainer: number;
-}
-
-// Starter reference rows; replace with verified Supabase query once your electrolyte SKU table is seeded.
-const ELECTROLYTES: ElectrolyteRow[] = [
-  {
-    brand: 'LMNT',
-    product: 'Zero-Sugar Electrolytes (Raw Unflavored)',
-    format: 'Stick Pack',
-    sodiumMg: 1000,
-    potassiumMg: 200,
-    magnesiumMg: 60,
-    addedSugarG: 0,
-    sweetener: 'None',
-    retailPrice: 45.0,
-    servingsPerContainer: 30,
-  },
-  {
-    brand: 'Ultima Replenisher',
-    product: 'Daily Electrolyte Mix (Lemonade)',
-    format: 'Tub / Scoop',
-    sodiumMg: 55,
-    potassiumMg: 250,
-    magnesiumMg: 100,
-    addedSugarG: 0,
-    sweetener: 'Stevia',
-    retailPrice: 44.99,
-    servingsPerContainer: 90,
-  },
-  {
-    brand: 'Nuun',
-    product: 'Sport Hydration Tablets (Lemon Lime)',
-    format: 'Tablet',
-    sodiumMg: 300,
-    potassiumMg: 150,
-    magnesiumMg: 25,
-    addedSugarG: 1,
-    sweetener: 'Stevia / Dextrose',
-    retailPrice: 24.99,
-    servingsPerContainer: 40,
-  },
-  {
-    brand: 'Liquid I.V.',
-    product: 'Hydration Multiplier Sugar-Free (Lemon Lime)',
-    format: 'Stick Pack',
-    sodiumMg: 510,
-    potassiumMg: 370,
-    magnesiumMg: 0,
-    addedSugarG: 0,
-    sweetener: 'Allulose / Stevia',
-    retailPrice: 24.99,
-    servingsPerContainer: 14,
-  },
-  {
-    brand: 'DripDrop',
-    product: 'Zero Sugar Electrolyte Mix (Lemon)',
-    format: 'Stick Pack',
-    sodiumMg: 330,
-    potassiumMg: 185,
-    magnesiumMg: 39,
-    addedSugarG: 0,
-    sweetener: 'Sucralose',
-    retailPrice: 29.99,
-    servingsPerContainer: 32,
-  },
-];
-
 const formatCurrency = (val: number) => `$${val.toFixed(2)}`;
 
-const breadcrumbJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Home',
-      item: 'https://www.nutridupe.com/',
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: 'GLP-1 Nutrition',
-      item: 'https://www.nutridupe.com/glp-1',
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
-      name: 'Electrolytes',
-      item: 'https://www.nutridupe.com/glp-1/electrolytes',
-    },
-  ],
-};
+export default async function Glp1ElectrolytesPage() {
+  const skus = await getGlp1SkusByCategory('electrolytes');
 
-export default function Glp1ElectrolytesPage() {
-  const ranked = [...ELECTROLYTES].sort((a, b) => {
-    const costA = a.retailPrice / a.servingsPerContainer;
-    const costB = b.retailPrice / b.servingsPerContainer;
+  const ranked = [...skus].sort((a, b) => {
+    const costA = calcCostPerServing(
+      Number(a.retail_price_usd),
+      Number(a.servings_per_container)
+    );
+    const costB = calcCostPerServing(
+      Number(b.retail_price_usd),
+      Number(b.servings_per_container)
+    );
     return costA - costB;
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-
-      {/* Breadcrumb Navigation */}
-      <nav className="text-xs font-medium text-gray-500">
-        <Link href="/" className="hover:text-emerald-600 transition">
-          Home
-        </Link>{' '}
-        /{' '}
-        <Link href="/glp-1" className="hover:text-emerald-600 transition">
-          GLP-1 Nutrition
-        </Link>{' '}
-        / <span className="text-gray-900">Electrolytes</span>
-      </nav>
-
-      {/* Above-the-fold disclosure & prescriber note */}
-      <div className="rounded-lg border border-slate-200 bg-slate-100 px-4 py-2.5 text-[11px] text-slate-600 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-        <span>
-          <strong>Nutrition information, not medical advice.</strong> Talk to your prescriber or registered dietitian before making significant dietary changes.
-        </span>
-        <span>
-          May contain affiliate links.{' '}
-          <Link href="/disclosure" className="underline hover:text-slate-900">
-            Disclosure
-          </Link>
-        </span>
-      </div>
-
-      {/* Header */}
-      <header className="rounded-2xl bg-gradient-to-r from-emerald-950 to-slate-900 p-8 text-white shadow-sm">
-        <span className="inline-block rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-300">
-          Spoke Table 4 of 5
-        </span>
-        <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-          Electrolytes Compared
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm text-emerald-100/80 leading-relaxed">
-          Side-by-side label audit of sodium, potassium, magnesium, added sugar, and sweeteners, ranked from lowest to highest cost per serving.
-        </p>
-      </header>
-
-      {/* Semantic Comparison Table */}
+    <Glp1SpokeLayout
+      spokeNumber={4}
+      title="Electrolytes Compared"
+      subtitle="Side-by-side label audit of sodium, potassium, magnesium, added sugar, sweetener type, testing claims, and exact cost per serving."
+      breadcrumbLabel="Electrolytes"
+      canonicalPath="/glp-1/electrolytes"
+      prevLink={{ href: '/glp-1/fiber', label: 'Fiber Supplements' }}
+      nextLink={{ href: '/glp-1/micronutrients', label: 'Micronutrients' }}
+      methodology={
+        <>
+          <p>
+            <strong>Cost per serving</strong> divides baseline retail container pricing by the full serving count listed on the Supplement Facts panel.
+          </p>
+          <p>
+            <strong>Sodium and blood pressure check:</strong> Electrolyte blends vary widely from low-sodium daily mixes (55 mg) to high-sodium formulas (1,000 mg). Confirm electrolyte targets with your prescriber, especially if you manage blood pressure or kidney health.
+          </p>
+        </>
+      }
+    >
       <section className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
           <div>
             <h2 className="text-xl font-bold text-slate-900">
-              Mineral Profile &amp; Cost Table
+              Electrolyte Ratio &amp; Cost Table
             </h2>
             <p className="text-xs text-slate-500">
               Sorted lowest to highest by cost per serving. Always verify the Supplement Facts panel on the exact flavor and pack size you buy.
@@ -186,7 +73,7 @@ export default function Glp1ElectrolytesPage() {
         </div>
 
         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-          <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
+          <table className="min-w-full divide-y divide-slate-200 text-left text-sm tabular-nums">
             <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600">
               <tr>
                 <th scope="col" className="px-4 py-3">Product</th>
@@ -200,60 +87,54 @@ export default function Glp1ElectrolytesPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-slate-700">
-              {ranked.map((item) => {
-                const costPerServing = item.retailPrice / item.servingsPerContainer;
+              {ranked.length === 0 ? (
+                <tr>
+                  <td colSpan={8} className="px-4 py-8 text-center text-sm text-slate-500">
+                    No active electrolyte SKUs found yet.
+                  </td>
+                </tr>
+              ) : (
+                ranked.map((item) => {
+                  const sodiumMg = item.nutrients.sodium_mg ?? 0;
+                  const potassiumMg = item.nutrients.potassium_mg ?? 0;
+                  const magnesiumMg = item.nutrients.magnesium_mg ?? 0;
+                  const addedSugarG = item.nutrients.added_sugar_g ?? 0;
+                  const sweetener = item.nutrients.sweetener ?? 'N/A';
+                  const costPerServing = calcCostPerServing(
+                    Number(item.retail_price_usd),
+                    Number(item.servings_per_container)
+                  );
 
-                return (
-                  <tr key={`${item.brand}-${item.product}`} className="hover:bg-slate-50/80 transition">
-                    <td className="px-4 py-3">
-                      <div className="font-semibold text-slate-900">{item.brand}</div>
-                      <div className="text-xs text-slate-500">{item.product}</div>
-                    </td>
-                    <td className="px-4 py-3 text-xs whitespace-nowrap">{item.format}</td>
-                    <td className="px-4 py-3 text-right font-semibold text-slate-900 whitespace-nowrap">
-                      {item.sodiumMg} mg
-                    </td>
-                    <td className="px-4 py-3 text-right whitespace-nowrap">{item.potassiumMg} mg</td>
-                    <td className="px-4 py-3 text-right whitespace-nowrap">{item.magnesiumMg} mg</td>
-                    <td className="px-4 py-3 text-right whitespace-nowrap">{item.addedSugarG} g</td>
-                    <td className="px-4 py-3 text-xs whitespace-nowrap">{item.sweetener}</td>
-                    <td className="px-4 py-3 text-right font-bold text-emerald-700 whitespace-nowrap">
-                      {formatCurrency(costPerServing)}
-                    </td>
-                  </tr>
-                );
-              })}
+                  return (
+                    <tr key={item.id} className="hover:bg-slate-50/80 transition">
+                      <td className="px-4 py-3">
+                        <div className="font-semibold text-slate-900">{item.brand}</div>
+                        <div className="text-xs text-slate-500">
+                          {item.product_name}
+                          {item.variant_label ? ` (${item.variant_label})` : ''}
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 text-xs whitespace-nowrap">
+                        {item.format ?? 'N/A'}
+                      </td>
+                      <td className="px-4 py-3 text-right font-semibold text-slate-900 whitespace-nowrap">
+                        {sodiumMg} mg
+                      </td>
+                      <td className="px-4 py-3 text-right whitespace-nowrap">{potassiumMg} mg</td>
+                      <td className="px-4 py-3 text-right whitespace-nowrap">{magnesiumMg} mg</td>
+                      <td className="px-4 py-3 text-right whitespace-nowrap">{addedSugarG} g</td>
+                      <td className="px-4 py-3 text-xs whitespace-nowrap">{sweetener}</td>
+                      <td className="px-4 py-3 text-right font-bold text-emerald-700 whitespace-nowrap">
+                        {formatCurrency(costPerServing)}
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
             </tbody>
           </table>
         </div>
       </section>
-
-      {/* Methodology note */}
-      <section className="rounded-xl border border-slate-200 bg-slate-50 p-5 text-xs text-slate-600 space-y-2 leading-relaxed">
-        <h3 className="text-sm font-bold text-slate-900">How these metrics are calculated</h3>
-        <p>
-          <strong>Sodium variance:</strong> Electrolyte mixes range widely from 55 mg to 1,000 mg of sodium per serving. People monitoring blood pressure or sodium intake should check the exact milligram figure with their clinician before choosing a high-sodium formula.
-        </p>
-        <p>
-          <strong>Cost per serving</strong> divides baseline retail pack or tub price by the total servings listed on the label.
-        </p>
-      </section>
-
-      {/* Cross-link navigation */}
-      <nav className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-5 py-4 text-xs font-medium">
-        <Link href="/glp-1/fiber" className="text-slate-600 hover:text-emerald-700 transition">
-          Previous: Fiber Supplements
-        </Link>
-        <Link href="/glp-1/micronutrients" className="text-emerald-700 hover:text-emerald-800 font-semibold transition">
-          Next: Micronutrients
-        </Link>
-      </nav>
-
-      {/* FDA Disclaimer */}
-      <footer className="border-t border-slate-200 pt-6 text-[11px] text-slate-500 leading-relaxed">
-        Statements on this page have not been evaluated by the Food and Drug Administration.
-        Products referenced in NutriDupe comparison tables are not intended to diagnose, treat, cure, or prevent any disease.
-      </footer>
-    </div>
+    </Glp1SpokeLayout>
   );
 }
