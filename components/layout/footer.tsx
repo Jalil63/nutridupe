@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import CardLegendModal from '@/components/CardLegendModal';
 
 export function Footer() {
@@ -19,6 +20,43 @@ export function Footer() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
+        {/* Quick Navigation Links */}
+        <nav
+          aria-label="Footer navigation"
+          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-muted-foreground"
+        >
+          <Link href="/" className="hover:text-foreground transition-colors">
+            Home
+          </Link>
+          <Link href="/compare" className="hover:text-foreground transition-colors">
+            Compare
+          </Link>
+          <Link href="/categories" className="hover:text-foreground transition-colors">
+            Categories
+          </Link>
+          <Link
+            href="/glp-1"
+            className="font-semibold text-emerald-700 hover:text-emerald-800 transition-colors"
+          >
+            GLP-1 Nutrition
+          </Link>
+          <Link href="/blog" className="hover:text-foreground transition-colors">
+            Research Guides
+          </Link>
+          <Link href="/research-methodology" className="hover:text-foreground transition-colors">
+            Methodology
+          </Link>
+          <Link href="/about" className="hover:text-foreground transition-colors">
+            About
+          </Link>
+          <Link href="/disclosure" className="hover:text-foreground transition-colors">
+            Disclosure
+          </Link>
+          <Link href="/contact" className="hover:text-foreground transition-colors">
+            Contact
+          </Link>
+        </nav>
+
         {/* Disclaimers Section */}
         <div className="rounded-lg bg-muted p-4 space-y-3">
           <p className="text-xs leading-relaxed text-muted-foreground">
