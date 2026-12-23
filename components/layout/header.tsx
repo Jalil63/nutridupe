@@ -96,11 +96,11 @@ export function Header() {
 function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link
-      href={href}
-      className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-    >
-      {children}
-    </Link>
+  href="/glp-1"
+  className="rounded-md px-3 py-2 text-sm font-semibold text-[#1b8a5a] transition-colors hover:bg-secondary"
+>
+  GLP-1 Hub
+</Link>
   );
 }
 
