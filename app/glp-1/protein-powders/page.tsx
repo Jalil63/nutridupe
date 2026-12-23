@@ -40,14 +40,38 @@ export default async function Glp1ProteinPowdersPage() {
       prevLink={{ href: '/glp-1', label: 'GLP-1 Hub' }}
       nextLink={{ href: '/glp-1/shakes', label: 'RTD Protein Shakes' }}
       methodology={
-        <>
-          <p>
-            <strong>Protein per 100 kcal</strong> divides grams of protein per scoop by total calories per scoop, then multiplies by 100. Higher values indicate leaner protein density per calorie consumed.
-          </p>
-          <p>
-            <strong>Cost per 25 g of protein</strong> normalizes different tub sizes and scoop weights using baseline retail pricing stored in the NutriDupe database.
-          </p>
-        </>
+        <div className="space-y-3">
+          <div>
+            <p className="font-semibold text-slate-900">
+              1. Protein per 100 kcal (Lean Density Score)
+            </p>
+            <p className="mt-0.5">
+              Formula:{' '}
+              <code className="rounded bg-slate-200/70 px-1.5 py-0.5 text-[11px] font-mono text-slate-800">
+                (protein_g / calories) * 100
+              </code>
+            </p>
+            <p className="mt-1 text-slate-500">
+              Example: A scoop with 25 g protein and 120 kcal scores (25 / 120) * 100 ={' '}
+              <strong>20.8 g</strong> of protein per 100 kcal. Higher values mean leaner protein density per calorie consumed.
+            </p>
+          </div>
+
+          <div>
+            <p className="font-semibold text-slate-900">
+              2. Cost per 25 g of Protein (Normalized Price)
+            </p>
+            <p className="mt-0.5">
+              Formula:{' '}
+              <code className="rounded bg-slate-200/70 px-1.5 py-0.5 text-[11px] font-mono text-slate-800">
+                (retail_price / servings_per_tub) * (25 / protein_g)
+              </code>
+            </p>
+            <p className="mt-1 text-slate-500">
+              This normalizes different tub sizes, scoop weights, and protein doses onto one fair apples-to-apples benchmark. All prices reflect baseline retail snapshots stored in the NutriDupe database.
+            </p>
+          </div>
+        </div>
       }
     >
       <section className="space-y-3">
