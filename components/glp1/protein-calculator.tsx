@@ -1,18 +1,20 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, FormEvent } from 'react';
 
 export function ProteinCalculator() {
   const [unit, setUnit] = useState<'lbs' | 'kg'>('lbs');
   const [weight, setWeight] = useState<string>('175');
   const [intake, setIntake] = useState<string>('55');
+
   const [email, setEmail] = useState<string>('');
-  const [submitted, setSubmitted] = useState<boolean>(false);
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [feedback, setFeedback] = useState<string>('');
 
   const numericWeight = Number(weight) || 0;
   const weightKg = unit === 'lbs' ? numericWeight * 0.453592 : numericWeight;
 
-  // Conservative daily range for reduced-appetite nutrition (1.2 – 1.6 g/kg)
+  // Conservative daily range for reduced-appetite nutrition (1.2 to 1.6 g/kg)
   const minProteinG = Math.round(weightKg * 1.2);
   const maxProteinG = Math.round(weightKg * 1.6);
   const currentIntakeG = Math.max(0, Number(intake) || 0);
@@ -20,12 +22,41 @@ export function ProteinCalculator() {
   const gapMaxG = Math.max(0, maxProteinG - currentIntakeG);
   const caloriesFromMin = minProteinG * 4;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (!email.trim()) return;
-    // Wire this to your existing /api/subscribe endpoint with source: 'glp1-calculator'
-    setSubmitted(true);
-  };
+
+    setStatus('loading');
+    setFeedback('');
+
+    try {
+      const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email,
+          source: 'glp1-calculator',
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setStatus('error');
+        setFeedback(data.error || 'Something went wrong.');
+      } else {
+        setStatus('success');
+        setFeedback(
+          data.message ||
+            "Saved. We'll send updated protein-per-100-kcal tables as new SKUs are verified."
+        );
+        setEmail('');
+      }
+    } catch {
+      setStatus('error');
+      setFeedback('Network error. Please try again.');
+    }
+  }
 
   return (
     <div className="rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm">
@@ -119,34 +150,41 @@ export function ProteinCalculator() {
       </div>
 
       <p className="mt-3 text-[11px] text-slate-500 leading-relaxed">
-        General reference range only (1.2–1.6 g/kg). Talk to your prescriber or registered dietitian before making significant dietary changes.
+        General reference range only (1.2 to 1.6 g/kg). Talk to your prescriber or registered dietitian before making significant dietary changes.
       </p>
 
-      {/* Email capture wired to source: glp1-calculator */}
-      <form onSubmit={handleSubmit} className="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row gap-2">
-        {submitted ? (
-          <p className="text-xs font-medium text-emerald-700">
-            Saved. We&apos;ll send updated protein-per-100-kcal tables as new SKUs are verified.
-          </p>
-        ) : (
-          <>
-            <input
-              type="email"
-              required
-              placeholder="Email me this target + the protein comparison table"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="flex-grow rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="rounded-lg bg-emerald-600 hover:bg-emerald-700 px-4 py-2 text-xs font-semibold text-white transition shrink-0"
-            >
-              Send Table
-            </button>
-          </>
-        )}
+      {/* Email capture wired to /api/subscribe with source: glp1-calculator */}
+      <form
+        onSubmit={handleSubmit}
+        className="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row gap-2"
+      >
+        <input
+          type="email"
+          required
+          placeholder="Email me this target + the protein comparison table"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          disabled={status === 'loading'}
+          className="flex-grow rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none disabled:opacity-60"
+        />
+        <button
+          type="submit"
+          disabled={status === 'loading'}
+          className="rounded-lg bg-emerald-600 hover:bg-emerald-700 px-4 py-2 text-xs font-semibold text-white transition shrink-0 disabled:opacity-60"
+        >
+          {status === 'loading' ? 'Sending...' : 'Send Table'}
+        </button>
       </form>
+
+      {feedback && (
+        <p
+          className={`mt-2 text-xs font-medium ${
+            status === 'error' ? 'text-red-500' : 'text-emerald-700'
+          }`}
+        >
+          {feedback}
+        </p>
+      )}
     </div>
   );
 }
