@@ -40,14 +40,38 @@ export default async function Glp1ShakesPage() {
       prevLink={{ href: '/glp-1/protein-powders', label: 'Protein Powders' }}
       nextLink={{ href: '/glp-1/fiber', label: 'Fiber Supplements' }}
       methodology={
-        <>
-          <p>
-            <strong>Protein per 100 kcal</strong> divides grams of protein per bottle by total calories per bottle, then multiplies by 100. Higher values indicate leaner protein density per calorie consumed.
-          </p>
-          <p>
-            <strong>Cost per 25 g of protein</strong> normalizes different bottle sizes and pack counts using baseline retail pricing stored in the NutriDupe database.
-          </p>
-        </>
+        <div className="space-y-3">
+          <div>
+            <p className="font-semibold text-slate-900">
+              1. Protein per 100 kcal (Lean Density Score)
+            </p>
+            <p className="mt-0.5">
+              Formula:{' '}
+              <code className="rounded bg-slate-200/70 px-1.5 py-0.5 text-[11px] font-mono text-slate-800">
+                (protein_g / calories) * 100
+              </code>
+            </p>
+            <p className="mt-1 text-slate-500">
+              Example: A ready-to-drink bottle with 30 g protein and 150 kcal scores (30 / 150) * 100 ={' '}
+              <strong>20.0 g</strong> of protein per 100 kcal. Higher values mean leaner protein density per calorie consumed.
+            </p>
+          </div>
+
+          <div>
+            <p className="font-semibold text-slate-900">
+              2. Cost per 25 g of Protein (Normalized Price)
+            </p>
+            <p className="mt-0.5">
+              Formula:{' '}
+              <code className="rounded bg-slate-200/70 px-1.5 py-0.5 text-[11px] font-mono text-slate-800">
+                (retail_price / bottles_per_pack) * (25 / protein_g)
+              </code>
+            </p>
+            <p className="mt-1 text-slate-500">
+              This normalizes different bottle sizes, pack counts, and protein doses onto one fair apples-to-apples benchmark. All prices reflect baseline retail snapshots stored in the NutriDupe database.
+            </p>
+          </div>
+        </div>
       }
     >
       <section className="space-y-3">
