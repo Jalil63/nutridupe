@@ -44,14 +44,32 @@ export default async function Glp1ElectrolytesPage() {
       prevLink={{ href: '/glp-1/fiber', label: 'Fiber Supplements' }}
       nextLink={{ href: '/glp-1/micronutrients', label: 'Micronutrients' }}
       methodology={
-        <>
-          <p>
-            <strong>Cost per serving</strong> divides baseline retail container pricing by the full serving count listed on the Supplement Facts panel.
-          </p>
-          <p>
-            <strong>Sodium and blood pressure check:</strong> Electrolyte blends vary widely from low-sodium daily mixes (55 mg) to high-sodium formulas (1,000 mg). Confirm electrolyte targets with your prescriber, especially if you manage blood pressure or kidney health.
-          </p>
-        </>
+        <div className="space-y-3">
+          <div>
+            <p className="font-semibold text-slate-900">
+              1. Cost per Serving (Normalized Price)
+            </p>
+            <p className="mt-0.5">
+              Formula:{' '}
+              <code className="rounded bg-slate-200/70 px-1.5 py-0.5 text-[11px] font-mono text-slate-800">
+                retail_price / servings_per_container
+              </code>
+            </p>
+            <p className="mt-1 text-slate-500">
+              Example: A $30.00 box with 30 stick packs costs $30.00 / 30 ={' '}
+              <strong>$1.00</strong> per serving. All prices reflect baseline retail snapshots stored in the NutriDupe database.
+            </p>
+          </div>
+
+          <div>
+            <p className="font-semibold text-slate-900">
+              2. Sodium and Blood Pressure Check
+            </p>
+            <p className="mt-0.5 text-slate-500">
+              Electrolyte blends vary widely from low-sodium daily mixes (55 mg) to high-sodium formulas (1,000 mg). Confirm electrolyte targets with your prescriber, especially if you manage blood pressure or kidney health.
+            </p>
+          </div>
+        </div>
       }
     >
       <section className="space-y-3">
