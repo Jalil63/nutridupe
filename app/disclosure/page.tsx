@@ -24,7 +24,7 @@ export default function DisclosurePage() {
 
       <section className="space-y-3 text-sm text-slate-700 leading-relaxed">
         <p>
-          If you click an affiliate link and complete a purchase, NutriDupe may earn a commission at no additional cost to you. As an Amazon Associate, NutriDupe earns from qualifying purchases.
+          If you click an affiliate link and complete a purchase, I may earn a commission at no additional cost to you. As an Amazon Associate, I earn from qualifying purchases.
         </p>
         <p>
           Affiliate relationships do not alter our formula-based calculations, serving-size normalizations, or label-density rankings. Always verify the Supplement Facts panel on the exact product container you purchase.
