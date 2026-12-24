@@ -17,35 +17,40 @@ const TOPIC_TABLES = [
     slug: '/glp-1/protein-powders',
     skuTarget: '12 SKUs',
     metric: 'Ranked by protein per 100 kcal & $ per 25 g protein',
-    status: 'Next up',
+    highlight: 'Best for lean scoop density',
+    status: 'Live',
   },
   {
     title: 'RTD Protein Shakes',
     slug: '/glp-1/shakes',
     skuTarget: '10 SKUs',
     metric: 'Compared by bottle volume (ml), kcal, & $ per 25 g protein',
-    status: 'Planned',
+    highlight: 'Grab-and-go appetite backup',
+    status: 'Live',
   },
   {
     title: 'Fiber Supplements',
     slug: '/glp-1/fiber',
     skuTarget: '10 SKUs',
     metric: 'Compared by fiber type, solubility, & $ per 5 g fiber',
-    status: 'Planned',
+    highlight: 'GI & regularity support',
+    status: 'Live',
   },
   {
     title: 'Electrolytes',
     slug: '/glp-1/electrolytes',
     skuTarget: '8 SKUs',
     metric: 'Compared by sodium/potassium mg & $ per 500 mg sodium',
-    status: 'Planned',
+    highlight: 'Hydration when intake drops',
+    status: 'Live',
   },
   {
     title: 'Micronutrients',
     slug: '/glp-1/micronutrients',
     skuTarget: '8 SKUs',
-    metric: 'Compared by nutrients at ≥50% NRV, form quality, & $/serving',
-    status: 'Planned',
+    metric: 'Compared by nutrients at >=50% NRV, form quality, & $/serving',
+    highlight: 'Daily gap coverage',
+    status: 'Live',
   },
 ];
 
@@ -129,49 +134,88 @@ export default function Glp1HubPage() {
         <p className="mt-2 max-w-2xl text-sm text-emerald-100/80 leading-relaxed">
           When daily calorie intake drops, every gram of protein, fiber, and sodium counts.
           We audit commodity nutrition labels (no proprietary blends and no drug-replacement claims), ranked by measurable density and cost per serving.
-          
         </p>
       </header>
 
-      {/* Interactive Protein Target Mini-Calculator */}
-      <section>
+      {/* Interactive Protein Target Mini-Calculator + Clear Visitor Guidance */}
+      <section className="space-y-3">
+        <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/50 px-5 py-4 text-xs text-slate-700 leading-relaxed">
+          <h2 className="text-sm font-bold text-slate-900 mb-1">
+            How to use the Protein Target Calculator
+          </h2>
+          <p>
+            Enter your body weight (in lbs or kg) and current daily protein intake to estimate a reference daily range (1.2 to 1.6 g/kg) and the gap to close. Use that gap to pick how many scoops or bottles you need in the{' '}
+            <Link href="/glp-1/protein-powders" className="font-semibold text-emerald-700 underline underline-offset-2">
+              Protein Powders
+            </Link>{' '}
+            or{' '}
+            <Link href="/glp-1/shakes" className="font-semibold text-emerald-700 underline underline-offset-2">
+              RTD Shakes
+            </Link>{' '}
+            tables below.
+          </p>
+        </div>
+
         <ProteinCalculator />
+
+        <p className="text-[11px] text-slate-500 leading-relaxed px-1">
+          <strong>Where the emailed table goes:</strong> Submitting &ldquo;Send Table&rdquo; sends your calculated target and protein reference summary to the email address you enter in the box (not to a public inbox). Check spam/promotions if it does not arrive within a few minutes.
+        </p>
       </section>
 
-      {/* 5 Topic Table Directory (Hub owns links, topic pages own SKU data) */}
+      {/* 5 Topic Table Directory (Clickable comparison cards) */}
       <section className="space-y-4">
-        <div>
-          <h2 className="text-xl font-bold text-slate-900">Five Nutrition Comparison Tables</h2>
-          <p className="text-xs text-slate-500">
-            Each category page compares verified labels side by side and links directly to brand comparison narratives.
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+          <div>
+            <h2 className="text-xl font-bold text-slate-900">Five Nutrition Comparison Tables</h2>
+            <p className="text-xs text-slate-500">
+              Each category page compares verified labels side by side with normalized cost formulas.
+            </p>
+          </div>
+          <Link
+            href="/compare-formulas"
+            className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 underline underline-offset-4"
+          >
+            Browse All Formulas catalog
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {TOPIC_TABLES.map((topic) => (
-            <div
+            <Link
               key={topic.slug}
-              className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+              href={topic.slug}
+              className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-emerald-400 hover:shadow-md"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <span className="text-xs font-semibold text-emerald-700">{topic.skuTarget}</span>
-                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600">
+                  <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700">
                     {topic.status}
                   </span>
                 </div>
-                <h3 className="text-base font-bold text-slate-900">{topic.title}</h3>
+                <h3 className="text-base font-bold text-slate-900 group-hover:text-emerald-700 transition">
+                  {topic.title}
+                </h3>
                 <p className="mt-1 text-xs text-slate-600 leading-relaxed">{topic.metric}</p>
+                <p className="mt-2 text-[11px] font-medium text-slate-500">{topic.highlight}</p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-100">
-                <span className="text-xs font-medium text-slate-400">
-                  Route: <code>{topic.slug}</code>
-                </span>
+              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-emerald-700">
+                <span>Open comparison table</span>
+                <span aria-hidden="true">-&gt;</span>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
+
+        <p className="text-[11px] text-slate-500 leading-relaxed">
+          <strong>Why these 5 tables are separate from All Formulas:</strong> Main{' '}
+          <Link href="/compare-formulas" className="underline hover:text-slate-700">
+            All Formulas
+          </Link>{' '}
+          cards track 1:1 dupe match percentages from the core catalog, while GLP-1 spokes use dedicated label-density and normalized-cost formulas (such as protein per 100 kcal and cost per 25 g protein).
+        </p>
       </section>
 
       {/* FDA & Medical Disclaimer */}
