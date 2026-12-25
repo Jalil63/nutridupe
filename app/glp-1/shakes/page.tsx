@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Glp1SpokeLayout } from '@/components/glp1/spoke-layout';
 import { QuickPickGuide } from '@/components/glp1/quick-pick-guide';
+import { SkuOfferLink } from '@/components/glp1/sku-offer-link';
 import {
   getGlp1SkusByCategory,
   calcCostPerServing,
@@ -21,6 +22,17 @@ export const metadata: Metadata = {
 };
 
 const formatCurrency = (val: number) => `$${val.toFixed(2)}`;
+
+const formatVariantLabel = (label: string | null) => {
+  if (!label) return null;
+  const trimmed = label.trim();
+  const openCount = (trimmed.match(/\(/g) ?? []).length;
+  const closeCount = (trimmed.match(/\)/g) ?? []).length;
+  if (closeCount > openCount) {
+    return trimmed.replace(/\)+$/, '');
+  }
+  return trimmed;
+};
 
 export default async function Glp1ShakesPage() {
   const skus = await getGlp1SkusByCategory('shakes');
@@ -111,12 +123,13 @@ export default async function Glp1ShakesPage() {
                 <th scope="col" className="px-4 py-3 text-right">Added Sugar</th>
                 <th scope="col" className="px-4 py-3 text-right">Sodium</th>
                 <th scope="col" className="px-4 py-3 text-right">$ / 25 g Protein</th>
+                <th scope="col" className="px-4 py-3 text-right">Offer</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-slate-700">
               {ranked.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="px-4 py-8 text-center text-sm text-slate-500">
+                  <td colSpan={10} className="px-4 py-8 text-center text-sm text-slate-500">
                     No active RTD shake SKUs found yet.
                   </td>
                 </tr>
@@ -133,6 +146,7 @@ export default async function Glp1ShakesPage() {
                     Number(item.servings_per_container)
                   );
                   const costPer25g = calcCostPer25gProtein(costPerServing, proteinG);
+                  const cleanVariant = formatVariantLabel(item.variant_label);
 
                   return (
                     <tr key={item.id} className="hover:bg-slate-50/80 transition">
@@ -140,7 +154,7 @@ export default async function Glp1ShakesPage() {
                         <div className="font-semibold text-slate-900">{item.brand}</div>
                         <div className="text-xs text-slate-500">
                           {item.product_name}
-                          {item.variant_label ? ` (${item.variant_label})` : ''}
+                          {cleanVariant ? ` (${cleanVariant})` : ''}
                         </div>
                       </td>
                       <td className="px-4 py-3 text-xs whitespace-nowrap">
@@ -156,6 +170,13 @@ export default async function Glp1ShakesPage() {
                       <td className="px-4 py-3 text-right whitespace-nowrap">{sodiumMg} mg</td>
                       <td className="px-4 py-3 text-right font-semibold text-slate-900 whitespace-nowrap">
                         {formatCurrency(costPer25g)}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">
+                        <SkuOfferLink
+                          href={item.affiliate_url}
+                          priceCheckedAt={item.price_checked_at}
+                          productName={`${item.brand} ${item.product_name}`}
+                        />
                       </td>
                     </tr>
                   );
