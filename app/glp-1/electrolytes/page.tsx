@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Glp1SpokeLayout } from '@/components/glp1/spoke-layout';
+import { QuickPickGuide } from '@/components/glp1/quick-pick-guide';
 import {
   getGlp1SkusByCategory,
   calcCostPerServing,
@@ -47,7 +48,7 @@ export default async function Glp1ElectrolytesPage() {
         <div className="space-y-3">
           <div>
             <p className="font-semibold text-slate-900">
-              1. Cost per Serving (Normalized Price)
+1. Cost per Serving (Normalized Price)
             </p>
             <p className="mt-0.5">
               Formula:{' '}
@@ -63,7 +64,7 @@ export default async function Glp1ElectrolytesPage() {
 
           <div>
             <p className="font-semibold text-slate-900">
-              2. Sodium and Blood Pressure Check
+2. Sodium and Blood Pressure Check
             </p>
             <p className="mt-0.5 text-slate-500">
               Electrolyte blends vary widely from low-sodium daily mixes (55 mg) to high-sodium formulas (1,000 mg). Confirm electrolyte targets with your prescriber, especially if you manage blood pressure or kidney health.
@@ -72,7 +73,12 @@ export default async function Glp1ElectrolytesPage() {
         </div>
       }
     >
-      <section className="space-y-3">
+      <section className="space-y-4">
+        <QuickPickGuide
+          categoryLabel="electrolyte"
+          primaryMetricLabel="$ / 500 mg sodium"
+        />
+
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
           <div>
             <h2 className="text-xl font-bold text-slate-900">
