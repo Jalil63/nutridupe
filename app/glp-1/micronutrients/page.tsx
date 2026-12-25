@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Glp1SpokeLayout } from '@/components/glp1/spoke-layout';
+import { QuickPickGuide } from '@/components/glp1/quick-pick-guide';
 import {
   getGlp1SkusByCategory,
   calcCostPerServing,
@@ -47,7 +48,7 @@ export default async function Glp1MicronutrientsPage() {
         <div className="space-y-3">
           <div>
             <p className="font-semibold text-slate-900">
-              1. Cost per Serving (Normalized Price)
+1. Cost per Serving (Normalized Price)
             </p>
             <p className="mt-0.5">
               Formula:{' '}
@@ -63,7 +64,7 @@ export default async function Glp1MicronutrientsPage() {
 
           <div>
             <p className="font-semibold text-slate-900">
-              2. Iron and Lab-Guided Dosing
+2. Iron and Lab-Guided Dosing
             </p>
             <p className="mt-0.5 text-slate-500">
               Daily multivitamins vary significantly in Vitamin D3, B12, and iron levels. Confirm any iron or high-dose vitamin supplementation with your prescriber based on blood work.
@@ -72,7 +73,12 @@ export default async function Glp1MicronutrientsPage() {
         </div>
       }
     >
-      <section className="space-y-3">
+      <section className="space-y-4">
+        <QuickPickGuide
+          categoryLabel="micronutrient"
+          primaryMetricLabel="$ / serving"
+        />
+
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
           <div>
             <h2 className="text-xl font-bold text-slate-900">
