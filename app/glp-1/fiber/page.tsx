@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Glp1SpokeLayout } from '@/components/glp1/spoke-layout';
+import { QuickPickGuide } from '@/components/glp1/quick-pick-guide';
 import {
   getGlp1SkusByCategory,
   calcCostPerServing,
@@ -50,7 +51,7 @@ export default async function Glp1FiberPage() {
         <div className="space-y-3">
           <div>
             <p className="font-semibold text-slate-900">
-              1. Cost per 5 g of Fiber (Normalized Price)
+1. Cost per 5 g of Fiber (Normalized Price)
             </p>
             <p className="mt-0.5">
               Formula:{' '}
@@ -66,7 +67,7 @@ export default async function Glp1FiberPage() {
 
           <div>
             <p className="font-semibold text-slate-900">
-              2. Fiber Tolerance Note
+2. Fiber Tolerance Note
             </p>
             <p className="mt-0.5 text-slate-500">
               Soluble and prebiotic fibers behave differently during digestion. Introduce supplemental fiber gradually with adequate fluids and confirm dosage with your clinician.
@@ -75,7 +76,12 @@ export default async function Glp1FiberPage() {
         </div>
       }
     >
-      <section className="space-y-3">
+      <section className="space-y-4">
+        <QuickPickGuide
+          categoryLabel="fiber supplement"
+          primaryMetricLabel="$ / 5 g fiber"
+        />
+
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
           <div>
             <h2 className="text-xl font-bold text-slate-900">
