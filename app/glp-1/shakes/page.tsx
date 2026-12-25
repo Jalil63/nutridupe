@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Glp1SpokeLayout } from '@/components/glp1/spoke-layout';
+import { QuickPickGuide } from '@/components/glp1/quick-pick-guide';
 import {
   getGlp1SkusByCategory,
   calcCostPerServing,
@@ -43,7 +44,7 @@ export default async function Glp1ShakesPage() {
         <div className="space-y-3">
           <div>
             <p className="font-semibold text-slate-900">
-              1. Protein per 100 kcal (Lean Density Score)
+1. Protein per 100 kcal (Lean Density Score)
             </p>
             <p className="mt-0.5">
               Formula:{' '}
@@ -59,7 +60,7 @@ export default async function Glp1ShakesPage() {
 
           <div>
             <p className="font-semibold text-slate-900">
-              2. Cost per 25 g of Protein (Normalized Price)
+2. Cost per 25 g of Protein (Normalized Price)
             </p>
             <p className="mt-0.5">
               Formula:{' '}
@@ -74,7 +75,12 @@ export default async function Glp1ShakesPage() {
         </div>
       }
     >
-      <section className="space-y-3">
+      <section className="space-y-4">
+        <QuickPickGuide
+          categoryLabel="RTD shake"
+          primaryMetricLabel="$ / 25 g protein"
+        />
+
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
           <div>
             <h2 className="text-xl font-bold text-slate-900">
