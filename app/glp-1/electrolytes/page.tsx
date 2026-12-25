@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Glp1SpokeLayout } from '@/components/glp1/spoke-layout';
 import { QuickPickGuide } from '@/components/glp1/quick-pick-guide';
+import { SkuOfferLink } from '@/components/glp1/sku-offer-link';
 import {
   getGlp1SkusByCategory,
   calcCostPerServing,
@@ -108,12 +109,13 @@ export default async function Glp1ElectrolytesPage() {
                 <th scope="col" className="px-4 py-3 text-right">Added Sugar</th>
                 <th scope="col" className="px-4 py-3">Sweetener</th>
                 <th scope="col" className="px-4 py-3 text-right">$ / Serving</th>
+                <th scope="col" className="px-4 py-3 text-right">Offer</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-slate-700">
               {ranked.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-8 text-center text-sm text-slate-500">
+                  <td colSpan={9} className="px-4 py-8 text-center text-sm text-slate-500">
                     No active electrolyte SKUs found yet.
                   </td>
                 </tr>
@@ -150,6 +152,13 @@ export default async function Glp1ElectrolytesPage() {
                       <td className="px-4 py-3 text-xs whitespace-nowrap">{sweetener}</td>
                       <td className="px-4 py-3 text-right font-bold text-emerald-700 whitespace-nowrap">
                         {formatCurrency(costPerServing)}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">
+                        <SkuOfferLink
+                          href={item.affiliate_url}
+                          priceCheckedAt={item.price_checked_at}
+                          productName={`${item.brand} ${item.product_name}`}
+                        />
                       </td>
                     </tr>
                   );
