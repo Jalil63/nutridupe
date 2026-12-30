@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: any }): Promise<Met
 
   if (!benchmark) {
     return {
-      title: 'Comparison Not Found | NutriDupe',
+      title: 'Comparison Not Found',
       description: 'The requested supplement comparison could not be found.',
     };
   }
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: any }): Promise<Met
   const hasMatchScore = rawMatch !== null && rawMatch !== undefined && rawMatch !== '';
   const title = hasMatchScore
     ? `${benchmark.name} Alternatives & Formulation-Matched Dupes (Up to ${Number(rawMatch)}% Match)`
-    : `${benchmark.name} Category Alternatives & Cost Comparison | NutriDupe`;
+    : `${benchmark.name} Category Alternatives & Cost Comparison`;
   const description = `Compare active ingredient alignment, dosage thresholds, and cost per serving for ${benchmark.name}.`;
 
   return {
@@ -110,6 +110,7 @@ export default async function ComparisonPage({ params }: { params: any }) {
             dupe.match_percentage !== undefined &&
             dupe.match_percentage !== '';
           const matchPct: number | null = hasMatchScore ? Number(dupe.match_percentage) : null;
+          const isCategoryPair = matchPct === null;
 
           const rawBottlePrice = dupe.price ?? dupe.retail_price;
           const bottlePriceNum =
@@ -130,12 +131,13 @@ export default async function ComparisonPage({ params }: { params: any }) {
           const costServ = (Math.round((dupeServingCost + Number.EPSILON) * 100) / 100).toFixed(2);
 
           const computedSavings =
-            benchmarkServingCost > 0 && dupeServingCost > 0
+            !isCategoryPair && benchmarkServingCost > 0 && dupeServingCost > 0
               ? calculateSavings(benchmarkServingCost, dupeServingCost).percentage
               : null;
 
-          const savingsVal =
-            computedSavings !== null
+          const savingsVal = isCategoryPair
+            ? null
+            : computedSavings !== null
               ? String(computedSavings)
               : dupe.savings_percentage !== undefined && dupe.savings_percentage !== null
                 ? String(dupe.savings_percentage)
@@ -152,7 +154,7 @@ export default async function ComparisonPage({ params }: { params: any }) {
                   brandName: dupe.brand_name || dupe.brand || 'Third-Party Brand',
                   productName: dupe.name || 'Alternative Formula',
                   activeMatchPercentage: matchPct,
-                  isCategoryPair: matchPct === null,
+                  isCategoryPair,
                   subScores: dupe.sub_scores ?? (
                     matchPct !== null
                       ? {
