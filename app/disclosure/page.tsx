@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-  title: 'Affiliate Disclosure | NutriDupe',
+  title: 'Affiliate Disclosure',
   description:
     'How NutriDupe evaluates supplement labels, calculates comparison metrics, and discloses affiliate links.',
   alternates: {
