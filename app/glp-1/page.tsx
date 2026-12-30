@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { supabase } from '@/lib/supabase';
 import { ProteinCalculator } from '@/components/glp1/protein-calculator';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'GLP-1 Nutrition: Protein, Fiber & Electrolyte Comparisons',
@@ -14,45 +17,50 @@ export const metadata: Metadata = {
 const TOPIC_TABLES = [
   {
     title: 'Protein Powders',
+    categoryKey: 'protein-powders',
     slug: '/glp-1/protein-powders',
-    skuTarget: '12 SKUs',
+    fallbackCount: 2,
     metric: 'Ranked by protein per 100 kcal & $ per 25 g protein',
     highlight: 'Best for lean scoop density',
     status: 'Live',
   },
   {
     title: 'RTD Protein Shakes',
+    categoryKey: 'shakes',
     slug: '/glp-1/shakes',
-    skuTarget: '10 SKUs',
+    fallbackCount: 2,
     metric: 'Compared by bottle volume (ml), kcal, & $ per 25 g protein',
     highlight: 'Grab-and-go appetite backup',
     status: 'Live',
   },
   {
     title: 'Fiber Supplements',
+    categoryKey: 'fiber',
     slug: '/glp-1/fiber',
-    skuTarget: '10 SKUs',
+    fallbackCount: 2,
     metric: 'Compared by fiber type, solubility, & $ per 5 g fiber',
     highlight: 'GI & regularity support',
     status: 'Live',
   },
   {
     title: 'Electrolytes',
+    categoryKey: 'electrolytes',
     slug: '/glp-1/electrolytes',
-    skuTarget: '8 SKUs',
+    fallbackCount: 2,
     metric: 'Compared by sodium/potassium mg & $ per 500 mg sodium',
     highlight: 'Hydration when intake drops',
     status: 'Live',
   },
   {
     title: 'Micronutrients',
+    categoryKey: 'micronutrients',
     slug: '/glp-1/micronutrients',
-    skuTarget: '8 SKUs',
+    fallbackCount: 2,
     metric: 'Compared by nutrients at >=50% NRV, form quality, & $/serving',
     highlight: 'Daily gap coverage',
     status: 'Live',
   },
-];
+] as const;
 
 const hubJsonLd = {
   '@context': 'https://schema.org',
@@ -94,7 +102,36 @@ const hubJsonLd = {
   ],
 };
 
-export default function Glp1HubPage() {
+async function getSpokeCounts(): Promise> {
+  const counts = new Map<string, number>();
+
+  try {
+    const { data, error } = await supabase
+      .from('glp1_skus')
+      .select('category')
+      .eq('is_active', true);
+
+    if (!error && data) {
+      for (const row of data) {
+        if (!row.category) continue;
+        counts.set(row.category, (counts.get(row.category) ?? 0) + 1);
+      }
+    }
+  } catch (err) {
+    console.warn('GLP-1 hub count fallback:', err);
+  }
+
+  return counts;
+}
+
+export default async function Glp1HubPage() {
+  const liveCounts = await getSpokeCounts();
+  const hasLiveCounts = liveCounts.size > 0;
+  const totalAuditedSkus = TOPIC_TABLES.reduce(
+    (sum, topic) => sum + (liveCounts.get(topic.categoryKey) ?? topic.fallbackCount),
+    0
+  );
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-10">
       <script
@@ -169,7 +206,7 @@ export default function Glp1HubPage() {
           <div>
             <h2 className="text-xl font-bold text-slate-900">Five Nutrition Comparison Tables</h2>
             <p className="text-xs text-slate-500">
-              Each category page compares verified labels side by side with normalized cost formulas.
+              {totalAuditedSkus} SKUs currently published across 5 audited tables (expanding in batches as labels are verified).
             </p>
           </div>
           <Link
@@ -181,32 +218,40 @@ export default function Glp1HubPage() {
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {TOPIC_TABLES.map((topic) => (
-            <Link
-              key={topic.slug}
-              href={topic.slug}
-              className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-emerald-400 hover:shadow-md"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-xs font-semibold text-emerald-700">{topic.skuTarget}</span>
-                  <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700">
-                    {topic.status}
-                  </span>
-                </div>
-                <h3 className="text-base font-bold text-slate-900 group-hover:text-emerald-700 transition">
-                  {topic.title}
-                </h3>
-                <p className="mt-1 text-xs text-slate-600 leading-relaxed">{topic.metric}</p>
-                <p className="mt-2 text-[11px] font-medium text-slate-500">{topic.highlight}</p>
-              </div>
+          {TOPIC_TABLES.map((topic) => {
+            const count = hasLiveCounts
+              ? liveCounts.get(topic.categoryKey) ?? 0
+              : topic.fallbackCount;
 
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-emerald-700">
-                <span>Open comparison table</span>
-                <span aria-hidden="true">-&gt;</span>
-              </div>
-            </Link>
-          ))}
+            return (
+              <Link
+                key={topic.slug}
+                href={topic.slug}
+                className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-emerald-400 hover:shadow-md"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-xs font-semibold text-emerald-700">
+                      {count} {count === 1 ? 'SKU' : 'SKUs'} audited
+                    </span>
+                    <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700">
+                      {topic.status}
+                    </span>
+                  </div>
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-emerald-700 transition">
+                    {topic.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-slate-600 leading-relaxed">{topic.metric}</p>
+                  <p className="mt-2 text-[11px] font-medium text-slate-500">{topic.highlight}</p>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-emerald-700">
+                  <span>Open comparison table</span>
+                  <span aria-hidden="true">-&gt;</span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
 
         <p className="text-[11px] text-slate-500 leading-relaxed">
