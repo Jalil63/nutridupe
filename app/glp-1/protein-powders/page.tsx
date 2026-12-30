@@ -13,7 +13,7 @@ import {
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: 'Protein Powders for GLP-1 Nutrition: Label & Cost Comparison | NutriDupe',
+  title: 'Protein Powders for GLP-1 Nutrition: Label & Cost Comparison',
   description:
     'Compare protein powders by protein per 100 kcal, grams of protein per scoop, added sugar, sodium, testing claims, and cost per 25 g of protein.',
   alternates: {
@@ -45,7 +45,7 @@ export default async function Glp1ProteinPowdersPage() {
         <div className="space-y-3">
           <div>
             <p className="font-semibold text-slate-900">
-1. Protein per 100 kcal (Lean Density Score)
+              1. Protein per 100 kcal (Lean Density Score)
             </p>
             <p className="mt-0.5">
               Formula:{' '}
@@ -61,7 +61,7 @@ export default async function Glp1ProteinPowdersPage() {
 
           <div>
             <p className="font-semibold text-slate-900">
-2. Cost per 25 g of Protein (Normalized Price)
+              2. Cost per 25 g of Protein (Normalized Price)
             </p>
             <p className="mt-0.5">
               Formula:{' '}
@@ -88,7 +88,7 @@ export default async function Glp1ProteinPowdersPage() {
               Scoop Label Density &amp; Cost Table
             </h2>
             <p className="text-xs text-slate-500">
-              Sorted highest to lowest by protein per 100 kcal. Always verify the Nutrition Facts panel on the exact flavor and tub size you buy.
+              Sorted highest to lowest by protein per 100 kcal. Tub price and servings come from the stored snapshot so you can verify the math.
             </p>
           </div>
           <Link
@@ -110,6 +110,7 @@ export default async function Glp1ProteinPowdersPage() {
                 <th scope="col" className="px-4 py-3 text-right">Calories</th>
                 <th scope="col" className="px-4 py-3 text-right">Added Sugar</th>
                 <th scope="col" className="px-4 py-3">Testing Claim</th>
+                <th scope="col" className="px-4 py-3 text-right">Pack &amp; Servings</th>
                 <th scope="col" className="px-4 py-3 text-right">$ / 25 g Protein</th>
                 <th scope="col" className="px-4 py-3 text-right">Offer</th>
               </tr>
@@ -117,7 +118,7 @@ export default async function Glp1ProteinPowdersPage() {
             <tbody className="divide-y divide-slate-100 text-slate-700">
               {ranked.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="px-4 py-8 text-center text-sm text-slate-500">
+                  <td colSpan={10} className="px-4 py-8 text-center text-sm text-slate-500">
                     No active protein powder SKUs found yet.
                   </td>
                 </tr>
@@ -127,10 +128,9 @@ export default async function Glp1ProteinPowdersPage() {
                   const calories = item.nutrients.calories ?? 0;
                   const addedSugarG = item.nutrients.added_sugar_g ?? 0;
                   const density = calcProteinPer100Kcal(proteinG, calories);
-                  const costPerServing = calcCostPerServing(
-                    Number(item.retail_price_usd),
-                    Number(item.servings_per_container)
-                  );
+                  const retailPrice = Number(item.retail_price_usd);
+                  const servings = Number(item.servings_per_container);
+                  const costPerServing = calcCostPerServing(retailPrice, servings);
                   const costPer25g = calcCostPer25gProtein(costPerServing, proteinG);
 
                   return (
@@ -153,6 +153,18 @@ export default async function Glp1ProteinPowdersPage() {
                       <td className="px-4 py-3 text-right whitespace-nowrap">{addedSugarG} g</td>
                       <td className="px-4 py-3 text-xs whitespace-nowrap">
                         {item.testing_claim ?? 'Verify brand COA'}
+                      </td>
+                      <td className="px-4 py-3 text-right text-xs whitespace-nowrap">
+                        <div className="font-semibold text-slate-900">
+                          {Number.isFinite(retailPrice) && retailPrice > 0
+                            ? formatCurrency(retailPrice)
+                            : 'Snapshot'}
+                        </div>
+                        <div className="text-slate-500">
+                          {Number.isFinite(servings) && servings > 0
+                            ? `${servings} servings`
+                            : 'N/A'}
+                        </div>
                       </td>
                       <td className="px-4 py-3 text-right font-semibold text-slate-900 whitespace-nowrap">
                         {formatCurrency(costPer25g)}
