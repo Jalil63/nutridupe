@@ -1,8 +1,12 @@
 import { ShieldCheck, Building2, FlaskConical, Scale, Beaker, Microscope, DollarSign, Percent, CheckCircle2 } from 'lucide-react';
 
 export const metadata = {
-  title: 'Research & Scoring Methodology | NutriDupe',
-  description: 'How NutriDupe evaluates label-based formula match, bioavailability forms, brand quality claims, and price per serving.',
+  title: 'Research & Scoring Methodology',
+  description:
+    'How NutriDupe evaluates label-based formula match, bioavailability forms, brand quality claims, and price per serving.',
+  alternates: {
+    canonical: '/research-methodology',
+  },
 };
 
 export default function ResearchMethodologyPage() {
