@@ -38,7 +38,7 @@ export default function AuthorPage() {
           We do not run physical lab assays or publish paid brand reviews. Every comparison table is compiled from publicly available Supplement Facts panels, Nutrition Facts labels, brand-stated cGMP and third-party testing disclosures, and point-in-time retail price snapshots.
         </p>
         <p>
-          Where a product is not a direct 1:1 substitute—such as comparing botanical options against a probiotic reference benchmark—we mark it as a category pair rather than claiming equivalence.
+          Where a product is not a direct 1:1 substitute, such as comparing botanical options against a probiotic reference benchmark, we mark it as a category pair rather than claiming equivalence.
         </p>
       </section>
 
