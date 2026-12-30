@@ -15,6 +15,15 @@ export const metadata: Metadata = {
     canonical: '/compare',
   },
 };
+
+interface ComparePageProps {
+  searchParams: Promise<{ q?: string }> | { q?: string };
+}
+
+export default async function ComparePage({ searchParams }: ComparePageProps) {
+  const resolvedSearchParams = searchParams instanceof Promise ? await searchParams : searchParams;
+  const query = resolvedSearchParams?.q?.trim() || '';
+
   let benchmarks: any[] = [];
   try {
     benchmarks = await getAllBenchmarks();
