@@ -102,7 +102,7 @@ const hubJsonLd = {
   ],
 };
 
-async function getSpokeCounts(): Promise> {
+async function getSpokeCounts() {
   const counts = new Map<string, number>();
 
   try {
