@@ -1,48 +1,66 @@
 import type { Metadata } from 'next';
 import { getAllBenchmarks, getCostPerServing, calculateSavings, formatCurrency } from '@/lib/data';
+import { getGlp1SkusByCategory } from '@/lib/glp1-data';
 import Link from 'next/link';
 import { Search, SlidersHorizontal } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Formula Comparison & Active Dosage Matrix | NutriDupe',
+  title: 'Formula Comparison & Active Dosage Matrix',
   description:
     'Filter and compare formulation-matched supplement alternatives across all categories by active ingredient, match percentage, and cost per serving.',
 };
 
 const GLP1_SPOKES = [
   {
+    slug: 'protein-powders',
     title: 'Protein Powders',
     href: '/glp-1/protein-powders',
-    skuCount: '12 SKUs',
     metric: 'Ranked by protein per 100 kcal & $ per 25 g protein',
   },
   {
+    slug: 'shakes',
     title: 'RTD Protein Shakes',
     href: '/glp-1/shakes',
-    skuCount: '10 SKUs',
     metric: 'Compared by bottle kcal, fiber, sodium & $ per 25 g protein',
   },
   {
+    slug: 'fiber',
     title: 'Fiber Supplements',
     href: '/glp-1/fiber',
-    skuCount: '10 SKUs',
     metric: 'Sorted by $ per 5 g fiber, source & soluble/prebiotic type',
   },
   {
+    slug: 'electrolytes',
     title: 'Electrolytes',
     href: '/glp-1/electrolytes',
-    skuCount: '8 SKUs',
     metric: 'Sorted by $ per serving with sodium, potassium & magnesium',
   },
   {
+    slug: 'micronutrients',
     title: 'Micronutrients',
     href: '/glp-1/micronutrients',
-    skuCount: '8 SKUs',
     metric: 'Sorted by $ per serving with Vitamin D3, B12 & iron',
   },
 ];
+
+async function getSpokeCounts() {
+  const counts = new Map<string, number>();
+
+  await Promise.all(
+    GLP1_SPOKES.map(async (spoke) => {
+      try {
+        const rows = await getGlp1SkusByCategory(spoke.slug as any);
+        counts.set(spoke.slug, Array.isArray(rows) ? rows.length : 0);
+      } catch {
+        counts.set(spoke.slug, 0);
+      }
+    })
+  );
+
+  return counts;
+}
 
 interface CompareFormulasProps {
   searchParams:
@@ -58,11 +76,11 @@ export default async function CompareFormulasPage({ searchParams }: CompareFormu
   const sortBy = resolved?.sort || 'match';
 
   let benchmarks: any[] = [];
-  try {
-    benchmarks = await getAllBenchmarks();
-  } catch {
-    benchmarks = [];
-  }
+  const [benchmarksResult, spokeCounts] = await Promise.all([
+    getAllBenchmarks().catch(() => []),
+    getSpokeCounts(),
+  ]);
+  benchmarks = benchmarksResult || [];
 
   // Flatten all dupes across every benchmark using dynamic per-serving cost
   const allDupes = (benchmarks || []).flatMap((benchmark) => {
@@ -348,26 +366,31 @@ export default async function CompareFormulasPage({ searchParams }: CompareFormu
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {GLP1_SPOKES.map((spoke) => (
-            <Link
-              key={spoke.href}
-              href={spoke.href}
-              className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-emerald-400 hover:shadow"
-            >
-              <div>
-                <span className="text-[11px] font-semibold text-emerald-700">
-                  {spoke.skuCount}
+          {GLP1_SPOKES.map((spoke) => {
+            const count = spokeCounts.get(spoke.slug) ?? 0;
+            const skuLabel = `${count} ${count === 1 ? 'SKU' : 'SKUs'}`;
+
+            return (
+              <Link
+                key={spoke.href}
+                href={spoke.href}
+                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-emerald-400 hover:shadow"
+              >
+                <div>
+                  <span className="text-[11px] font-semibold text-emerald-700">
+                    {skuLabel}
+                  </span>
+                  <h3 className="mt-1 text-sm font-bold text-slate-900">{spoke.title}</h3>
+                  <p className="mt-1 text-[11px] text-slate-600 leading-relaxed">
+                    {spoke.metric}
+                  </p>
+                </div>
+                <span className="mt-3 text-xs font-semibold text-emerald-700">
+                  View table -&gt;
                 </span>
-                <h3 className="mt-1 text-sm font-bold text-slate-900">{spoke.title}</h3>
-                <p className="mt-1 text-[11px] text-slate-600 leading-relaxed">
-                  {spoke.metric}
-                </p>
-              </div>
-              <span className="mt-3 text-xs font-semibold text-emerald-700">
-                View table -&gt;
-              </span>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </div>
       </section>
     </div>
