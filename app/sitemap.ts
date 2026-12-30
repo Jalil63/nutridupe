@@ -11,6 +11,27 @@ const GLP1_SPOKES = [
   'micronutrients',
 ] as const;
 
+// Replace these with your exact live /category/* slugs (exclude glp-1-natural-companions)
+const CATEGORY_SLUGS: string[] = [
+  // 'creatine',
+  // 'protein',
+  // 'synbiotics',
+];
+
+// Replace these with your exact live /compare/* slugs
+const COMPARE_SLUGS: string[] = [
+  'thorne-creatine-monohydrate',
+  'seed-ds-01-daily-synbiotic',
+];
+
+const TRUST_AND_UTILITY_ROUTES = [
+  '/about',
+  '/disclosure',
+  '/contact',
+  '/research-methodology',
+  '/author',
+] as const;
+
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -51,5 +72,32 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
-  return [...staticRoutes, ...glp1SpokeRoutes];
+  const categoryRoutes: MetadataRoute.Sitemap = CATEGORY_SLUGS.map((slug) => ({
+    url: `${BASE_URL}/category/${slug}`,
+    lastModified: now,
+    changeFrequency: 'weekly',
+    priority: 0.8,
+  }));
+
+  const compareRoutes: MetadataRoute.Sitemap = COMPARE_SLUGS.map((slug) => ({
+    url: `${BASE_URL}/compare/${slug}`,
+    lastModified: now,
+    changeFrequency: 'weekly',
+    priority: 0.8,
+  }));
+
+  const utilityRoutes: MetadataRoute.Sitemap = TRUST_AND_UTILITY_ROUTES.map((route) => ({
+    url: `${BASE_URL}${route}`,
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.5,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...glp1SpokeRoutes,
+    ...categoryRoutes,
+    ...compareRoutes,
+    ...utilityRoutes,
+  ];
 }
