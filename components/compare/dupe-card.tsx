@@ -157,7 +157,7 @@ export function DupeCard({ type, data }: ProductCardProps) {
             / serving (${cleanPrice(data.retailPrice)} / {data.servings} servings)
           </span>
         </div>
-        {savingsNum !== null && (
+        {!data.isCategoryPair && savingsNum !== null && (
           <div className="text-emerald-700 font-semibold text-xs bg-emerald-50 px-2.5 py-1 rounded-md">
             Save {Math.round(savingsNum)}% vs Benchmark
           </div>
