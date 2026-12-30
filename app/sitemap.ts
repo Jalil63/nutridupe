@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { supabase } from '@/lib/supabase';
+import { getAllBenchmarks } from '@/lib/data';
 
 const BASE_URL = 'https://www.nutridupe.com';
 
@@ -18,12 +19,6 @@ const CATEGORY_SLUGS: string[] = [
   // 'synbiotics',
 ];
 
-// Replace these with your exact live /compare/* slugs
-const COMPARE_SLUGS: string[] = [
-  'thorne-creatine-monohydrate',
-  'seed-ds-01-daily-synbiotic',
-];
-
 const TRUST_AND_UTILITY_ROUTES = [
   '/about',
   '/disclosure',
@@ -37,12 +32,16 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const spokeLastMod = new Map<string, Date>();
+  let compareSlugs: string[] = [];
 
   try {
-    const { data, error } = await supabase
-      .from('glp1_skus')
-      .select('category, updated_at, price_checked_at')
-      .eq('is_active', true);
+    const [{ data, error }, benchmarks] = await Promise.all([
+      supabase
+        .from('glp1_skus')
+        .select('category, updated_at, price_checked_at')
+        .eq('is_active', true),
+      getAllBenchmarks().catch(() => []),
+    ]);
 
     if (!error && data) {
       for (const row of data) {
@@ -55,13 +54,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         }
       }
     }
+
+    if (Array.isArray(benchmarks)) {
+      compareSlugs = benchmarks
+        .map((b: any) => b?.slug)
+        .filter((slug): slug is string => typeof slug === 'string' && slug.length > 0);
+    }
   } catch (err) {
-    console.warn('Sitemap fallback for glp1_skus:', err);
+    console.warn('Sitemap fallback:', err);
   }
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/`, lastModified: now, changeFrequency: 'daily', priority: 1.0 },
     { url: `${BASE_URL}/compare`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${BASE_URL}/compare-formulas`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE_URL}/glp-1`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
   ];
 
@@ -79,7 +85,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  const compareRoutes: MetadataRoute.Sitemap = COMPARE_SLUGS.map((slug) => ({
+  const compareRoutes: MetadataRoute.Sitemap = compareSlugs.map((slug) => ({
     url: `${BASE_URL}/compare/${slug}`,
     lastModified: now,
     changeFrequency: 'weekly',
