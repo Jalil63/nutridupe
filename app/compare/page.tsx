@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getAllBenchmarks, getCostPerServing, formatCurrency } from '@/lib/data';
 import Link from 'next/link';
 import { Search } from 'lucide-react';
@@ -6,14 +7,14 @@ import EmailSignupBox from '@/components/EmailSignupBox';
 
 export const dynamic = 'force-dynamic';
 
-interface ComparePageProps {
-  searchParams: Promise<{ q?: string }> | { q?: string };
-}
-
-export default async function ComparePage({ searchParams }: ComparePageProps) {
-  const resolvedSearchParams = searchParams instanceof Promise ? await searchParams : searchParams;
-  const query = resolvedSearchParams?.q?.trim() || '';
-
+export const metadata: Metadata = {
+  title: 'Compare Supplements & Formulas',
+  description:
+    'Search and compare premium wellness supplements against cGMP-certified alternatives by active ingredient dose, label match, and cost per serving.',
+  alternates: {
+    canonical: '/compare',
+  },
+};
   let benchmarks: any[] = [];
   try {
     benchmarks = await getAllBenchmarks();
