@@ -145,7 +145,7 @@ export default function ResearchMethodologyPage() {
       <section className="mb-12">
         <h2 className="text-2xl font-bold tracking-tight">Cost Calculation Transparency</h2>
         <p className="mt-2 text-muted-foreground">
-          Price per serving is calculated from listed retail prices and serving counts on the label. Prices are point-in-time snapshots and can change on Amazon.
+          Price per serving is calculated from listed retail prices and serving counts on the label. Prices are point-in-time snapshots and can change on Amazon and other retailers.
         </p>
 
         {/* Cost Formula Card */}
