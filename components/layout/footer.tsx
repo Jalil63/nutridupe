@@ -40,11 +40,14 @@ export function Footer() {
           >
             GLP-1 Nutrition
           </Link>
-          <Link href="/blog" className="hover:text-foreground transition-colors">
+          <Link href="/research-guides" className="hover:text-foreground transition-colors">
             Research Guides
           </Link>
           <Link href="/research-methodology" className="hover:text-foreground transition-colors">
             Methodology
+          </Link>
+          <Link href="/author" className="hover:text-foreground transition-colors">
+            Author &amp; Editorial
           </Link>
           <Link href="/about" className="hover:text-foreground transition-colors">
             About
@@ -54,6 +57,12 @@ export function Footer() {
           </Link>
           <Link href="/contact" className="hover:text-foreground transition-colors">
             Contact
+          </Link>
+          <Link href="/privacy" className="hover:text-foreground transition-colors">
+            Privacy
+          </Link>
+          <Link href="/terms" className="hover:text-foreground transition-colors">
+            Terms
           </Link>
         </nav>
 
