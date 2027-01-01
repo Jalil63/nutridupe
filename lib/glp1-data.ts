@@ -7,6 +7,8 @@ export type Glp1Category =
   | 'electrolytes'
   | 'micronutrients';
 
+export type Glp1Retailer = 'amazon' | 'iherb' | 'brand_direct' | 'other';
+
 export interface Glp1Nutrients {
   calories?: number;
   protein_g?: number;
@@ -38,10 +40,26 @@ export interface Glp1Sku {
   servings_per_container: number;
   retail_price_usd: number;
   price_checked_at: string | null;
+  retailer: Glp1Retailer | null;
   affiliate_url: string | null;
   nutrients: Glp1Nutrients;
   testing_claim: string | null;
   cgmp_status: boolean;
+}
+
+export function formatRetailerLabel(retailer: Glp1Retailer | null | undefined): string | null {
+  switch (retailer) {
+    case 'amazon':
+      return 'Amazon';
+    case 'iherb':
+      return 'iHerb';
+    case 'brand_direct':
+      return 'Official Store';
+    case 'other':
+      return 'Retailer';
+    default:
+      return null;
+  }
 }
 
 export async function getGlp1SkusByCategory(category: Glp1Category): Promise<Glp1Sku[]> {
