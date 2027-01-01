@@ -21,6 +21,36 @@ export const metadata: Metadata = {
 
 const formatCurrency = (val: number) => `$${val.toFixed(2)}`;
 
+const formatPackServings = (
+  price: number | null | undefined,
+  servings: number | null | undefined
+): string | null => {
+  if (
+    typeof price !== 'number' ||
+    !Number.isFinite(price) ||
+    price <= 0 ||
+    typeof servings !== 'number' ||
+    !Number.isFinite(servings) ||
+    servings <= 0
+  ) {
+    return null;
+  }
+  const unit = servings === 1 ? 'serving' : 'servings';
+  return `$${price.toFixed(2)} · ${servings} ${unit}`;
+};
+
+const formatVariantLabel = (label: string | null) => {
+  if (!label) return null;
+  const trimmed = label.trim();
+  const openCount = (trimmed.match(/\(/g) ?? []).length; const closeCount = (trimmed.match(/\)/g) ?? []).length;
+  if (closeCount > openCount) {
+    return trimmed.replace(/\)+$/, '');
+  }
+  return trimmed
+    .replace(/^\((.+)\)$/, '$1')
+    .replace(/\(\s*([^()]+?)\s*\(\s*([^()]+?)\s*\)\s*\)/g, '$1 · $2');
+};
+
 export default async function Glp1MicronutrientsPage() {
   const skus = await getGlp1SkusByCategory('micronutrients');
 
@@ -49,7 +79,7 @@ export default async function Glp1MicronutrientsPage() {
         <div className="space-y-3">
           <div>
             <p className="font-semibold text-slate-900">
-1. Cost per Serving (Normalized Price)
+              1. Cost per Serving (Normalized Price)
             </p>
             <p className="mt-0.5">
               Formula:{' '}
@@ -65,7 +95,7 @@ export default async function Glp1MicronutrientsPage() {
 
           <div>
             <p className="font-semibold text-slate-900">
-2. Iron and Lab-Guided Dosing
+              2. Iron and Lab-Guided Dosing
             </p>
             <p className="mt-0.5 text-slate-500">
               Daily multivitamins vary significantly in Vitamin D3, B12, and iron levels. Confirm any iron or high-dose vitamin supplementation with your prescriber based on blood work.
@@ -98,7 +128,13 @@ export default async function Glp1MicronutrientsPage() {
         </div>
 
         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-          <table className="min-w-full divide-y divide-slate-200 text-left text-sm tabular-nums">
+          <table
+            aria-label="Micronutrients comparison table"
+            className="min-w-full divide-y divide-slate-200 text-left text-sm tabular-nums"
+          >
+            <caption className="sr-only">
+              Daily multivitamins and micronutrient formulas ranked by cost per serving with pack price, servings, Vitamin D3, Vitamin B12, iron, and testing claims.
+            </caption>
             <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600">
               <tr>
                 <th scope="col" className="px-4 py-3">Product</th>
@@ -108,65 +144,4 @@ export default async function Glp1MicronutrientsPage() {
                 <th scope="col" className="px-4 py-3 text-right">Vitamin B12</th>
                 <th scope="col" className="px-4 py-3 text-right">Iron</th>
                 <th scope="col" className="px-4 py-3">Testing Claim</th>
-                <th scope="col" className="px-4 py-3 text-right">$ / Serving</th>
-                <th scope="col" className="px-4 py-3 text-right">Offer</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 text-slate-700">
-              {ranked.length === 0 ? (
-                <tr>
-                  <td colSpan={9} className="px-4 py-8 text-center text-sm text-slate-500">
-                    No active micronutrient SKUs found yet.
-                  </td>
-                </tr>
-              ) : (
-                ranked.map((item) => {
-                  const vitD3 = item.nutrients.vitamin_d3_mcg ?? 0;
-                  const b12 = item.nutrients.b12_mcg ?? 0;
-                  const iron = item.nutrients.iron_mg ?? 0;
-                  const focus = item.nutrients.focus ?? 'N/A';
-                  const costPerServing = calcCostPerServing(
-                    Number(item.retail_price_usd),
-                    Number(item.servings_per_container)
-                  );
-
-                  return (
-                    <tr key={item.id} className="hover:bg-slate-50/80 transition">
-                      <td className="px-4 py-3">
-                        <div className="font-semibold text-slate-900">{item.brand}</div>
-                        <div className="text-xs text-slate-500">
-                          {item.product_name}
-                          {item.variant_label ? ` (${item.variant_label})` : ''}
-                        </div>
-                      </td>
-                      <td className="px-4 py-3 text-xs whitespace-nowrap">{focus}</td>
-                      <td className="px-4 py-3 text-xs whitespace-nowrap">
-                        {item.format ?? 'N/A'}
-                      </td>
-                      <td className="px-4 py-3 text-right whitespace-nowrap">{vitD3} mcg</td>
-                      <td className="px-4 py-3 text-right whitespace-nowrap">{b12} mcg</td>
-                      <td className="px-4 py-3 text-right whitespace-nowrap">{iron} mg</td>
-                      <td className="px-4 py-3 text-xs whitespace-nowrap">
-                        {item.testing_claim ?? 'Verify brand COA'}
-                      </td>
-                      <td className="px-4 py-3 text-right font-bold text-emerald-700 whitespace-nowrap">
-                        {formatCurrency(costPerServing)}
-                      </td>
-                      <td className="px-4 py-3 whitespace-nowrap">
-                        <SkuOfferLink
-                          href={item.affiliate_url}
-                          priceCheckedAt={item.price_checked_at}
-                          productName={`${item.brand} ${item.product_name}`}
-                        />
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </Glp1SpokeLayout>
-  );
-}
+                <th scope="col" className="px-4 py-3 text-right">Pack &amp; Servings
