@@ -23,6 +23,24 @@ export const metadata: Metadata = {
 
 const formatCurrency = (val: number) => `$${val.toFixed(2)}`;
 
+const formatPackServings = (
+  price: number | null | undefined,
+  servings: number | null | undefined
+): string | null => {
+  if (
+    typeof price !== 'number' ||
+    !Number.isFinite(price) ||
+    price <= 0 ||
+    typeof servings !== 'number' ||
+    !Number.isFinite(servings) ||
+    servings <= 0
+  ) {
+    return null;
+  }
+  const unit = servings === 1 ? 'serving' : 'servings';
+  return `$${price.toFixed(2)} · ${servings} ${unit}`;
+};
+
 export default async function Glp1ProteinPowdersPage() {
   const skus = await getGlp1SkusByCategory('protein-powders');
 
@@ -100,7 +118,13 @@ export default async function Glp1ProteinPowdersPage() {
         </div>
 
         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-          <table className="min-w-full divide-y divide-slate-200 text-left text-sm tabular-nums">
+          <table
+            aria-label="Protein Powders comparison table"
+            className="min-w-full divide-y divide-slate-200 text-left text-sm tabular-nums"
+          >
+            <caption className="sr-only">
+              Protein powders ranked by protein per 100 kcal with pack price, servings, testing claims, and cost per 25 g protein.
+            </caption>
             <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600">
               <tr>
                 <th scope="col" className="px-4 py-3">Product</th>
@@ -128,9 +152,19 @@ export default async function Glp1ProteinPowdersPage() {
                   const calories = item.nutrients.calories ?? 0;
                   const addedSugarG = item.nutrients.added_sugar_g ?? 0;
                   const density = calcProteinPer100Kcal(proteinG, calories);
-                  const retailPrice = Number(item.retail_price_usd);
-                  const servings = Number(item.servings_per_container);
-                  const costPerServing = calcCostPerServing(retailPrice, servings);
+                  const retailPrice =
+                    item.retail_price_usd !== null && item.retail_price_usd !== undefined
+                      ? Number(item.retail_price_usd)
+                      : null;
+                  const servingsCount =
+                    item.servings_per_container !== null && item.servings_per_container !== undefined
+                      ? Number(item.servings_per_container)
+                      : null;
+                  const packServingsLabel = formatPackServings(retailPrice, servingsCount);
+                  const costPerServing = calcCostPerServing(
+                    retailPrice ?? 0,
+                    servingsCount ?? 0
+                  );
                   const costPer25g = calcCostPer25gProtein(costPerServing, proteinG);
 
                   return (
@@ -152,19 +186,19 @@ export default async function Glp1ProteinPowdersPage() {
                       <td className="px-4 py-3 text-right whitespace-nowrap">{calories} kcal</td>
                       <td className="px-4 py-3 text-right whitespace-nowrap">{addedSugarG} g</td>
                       <td className="px-4 py-3 text-xs whitespace-nowrap">
-                        {item.testing_claim ?? 'Verify brand COA'}
+                        {item.testing_claim ?? 'Not disclosed on label'}
                       </td>
-                      <td className="px-4 py-3 text-right text-xs whitespace-nowrap">
-                        <div className="font-semibold text-slate-900">
-                          {Number.isFinite(retailPrice) && retailPrice > 0
-                            ? formatCurrency(retailPrice)
-                            : 'Snapshot'}
-                        </div>
-                        <div className="text-slate-500">
-                          {Number.isFinite(servings) && servings > 0
-                            ? `${servings} servings`
-                            : 'N/A'}
-                        </div>
+                      <td className="px-4 py-3 text-right whitespace-nowrap">
+                        {packServingsLabel ? (
+                          <span className="font-medium text-slate-900">{packServingsLabel}</span>
+                        ) : (
+                          <span
+                            className="text-slate-400"
+                            aria-label="Pack price not yet verified"
+                          >
+                            —
+                          </span>
+                        )}
                       </td>
                       <td className="px-4 py-3 text-right font-semibold text-slate-900 whitespace-nowrap">
                         {formatCurrency(costPer25g)}
