@@ -42,7 +42,8 @@ const formatPackServings = (
 const formatVariantLabel = (label: string | null) => {
   if (!label) return null;
   const trimmed = label.trim();
-  const openCount = (trimmed.match(/\(/g) ?? []).length; const closeCount = (trimmed.match(/\)/g) ?? []).length;
+  const openCount = (trimmed.match(/\(/g) ?? []).length;
+  const closeCount = (trimmed.match(/\)/g) ?? []).length;
   if (closeCount > openCount) {
     return trimmed.replace(/\)+$/, '');
   }
@@ -144,4 +145,88 @@ export default async function Glp1MicronutrientsPage() {
                 <th scope="col" className="px-4 py-3 text-right">Vitamin B12</th>
                 <th scope="col" className="px-4 py-3 text-right">Iron</th>
                 <th scope="col" className="px-4 py-3">Testing Claim</th>
-                <th scope="col" className="px-4 py-3 text-right">Pack &amp; Servings
+                <th scope="col" className="px-4 py-3 text-right">Pack &amp; Servings</th>
+                <th scope="col" className="px-4 py-3 text-right">$ / Serving</th>
+                <th scope="col" className="px-4 py-3 text-right">Offer</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 text-slate-700">
+              {ranked.length === 0 ? (
+                <tr>
+                  <td colSpan={10} className="px-4 py-8 text-center text-sm text-slate-500">
+                    No active micronutrient SKUs found yet.
+                  </td>
+                </tr>
+              ) : (
+                ranked.map((item) => {
+                  const vitD3 = item.nutrients.vitamin_d3_mcg ?? 0;
+                  const b12 = item.nutrients.b12_mcg ?? 0;
+                  const iron = item.nutrients.iron_mg ?? 0;
+                  const focus = item.nutrients.focus ?? 'N/A';
+                  const retailPrice =
+                    item.retail_price_usd !== null && item.retail_price_usd !== undefined
+                      ? Number(item.retail_price_usd)
+                      : null;
+                  const servingsCount =
+                    item.servings_per_container !== null && item.servings_per_container !== undefined
+                      ? Number(item.servings_per_container)
+                      : null;
+                  const packServingsLabel = formatPackServings(retailPrice, servingsCount);
+                  const costPerServing = calcCostPerServing(
+                    retailPrice ?? 0,
+                    servingsCount ?? 0
+                  );
+                  const cleanVariant = formatVariantLabel(item.variant_label);
+
+                  return (
+                    <tr key={item.id} className="hover:bg-slate-50/80 transition">
+                      <td className="px-4 py-3">
+                        <div className="font-semibold text-slate-900">{item.brand}</div>
+                        <div className="text-xs text-slate-500">
+                          {item.product_name}
+                          {cleanVariant ? ` (${cleanVariant})` : ''}
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 text-xs whitespace-nowrap">{focus}</td>
+                      <td className="px-4 py-3 text-xs whitespace-nowrap">
+                        {item.format ?? 'N/A'}
+                      </td>
+                      <td className="px-4 py-3 text-right whitespace-nowrap">{vitD3} mcg</td>
+                      <td className="px-4 py-3 text-right whitespace-nowrap">{b12} mcg</td>
+                      <td className="px-4 py-3 text-right whitespace-nowrap">{iron} mg</td>
+                      <td className="px-4 py-3 text-xs whitespace-nowrap">
+                        {item.testing_claim ?? 'Not disclosed on label'}
+                      </td>
+                      <td className="px-4 py-3 text-right whitespace-nowrap">
+                        {packServingsLabel ? (
+                          <span className="font-medium text-slate-900">{packServingsLabel}</span>
+                        ) : (
+                          <span
+                            className="text-slate-400"
+                            aria-label="Pack price not yet verified"
+                          >
+                            —
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3 text-right font-bold text-emerald-700 whitespace-nowrap">
+                        {formatCurrency(costPerServing)}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">
+                        <SkuOfferLink
+                          href={item.affiliate_url}
+                          priceCheckedAt={item.price_checked_at}
+                          productName={`${item.brand} ${item.product_name}`}
+                        />
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </Glp1SpokeLayout>
+  );
+}
