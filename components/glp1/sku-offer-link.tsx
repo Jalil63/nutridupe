@@ -1,7 +1,10 @@
+import { formatRetailerLabel, type Glp1Retailer } from '@/lib/glp1-data';
+
 interface SkuOfferLinkProps {
   href: string | null;
   productName: string;
   priceCheckedAt?: string | null;
+  retailer?: Glp1Retailer | null;
 }
 
 function formatSnapshotDate(value?: string | null): string | null {
@@ -26,8 +29,10 @@ export function SkuOfferLink({
   href,
   productName,
   priceCheckedAt,
+  retailer,
 }: SkuOfferLinkProps) {
   const formattedDate = formatSnapshotDate(priceCheckedAt);
+  const retailerLabel = formatRetailerLabel(retailer);
 
   if (!href) {
     return (
@@ -40,19 +45,26 @@ export function SkuOfferLink({
     );
   }
 
+  const metaLabel = retailerLabel ? `${retailerLabel} · Affiliate` : 'Affiliate link';
+
   return (
     <div className="text-right leading-tight">
       <a
         href={href}
         target="_blank"
         rel="nofollow sponsored noopener noreferrer"
-        aria-label={`Check ${productName} price (affiliate link)`}
+        aria-label={
+          retailerLabel
+            ? `Check ${productName} price at ${retailerLabel} (affiliate link)`
+            : `Check ${productName} price (affiliate link)`
+        }
         className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 underline underline-offset-2"
       >
-        Check price -&gt;
+        {retailerLabel ? `Check at ${retailerLabel} ->` : 'Check price ->'}
       </a>
       <div className="text-[10px] text-slate-500">
-        Affiliate link{formattedDate ? ` · ${formattedDate}` : ''}
+        {metaLabel}
+        {formattedDate ? ` · ${formattedDate}` : ''}
       </div>
     </div>
   );
