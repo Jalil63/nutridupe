@@ -23,6 +23,24 @@ export const metadata: Metadata = {
 
 const formatCurrency = (val: number) => `$${val.toFixed(2)}`;
 
+const formatPackServings = (
+  price: number | null | undefined,
+  servings: number | null | undefined
+): string | null => {
+  if (
+    typeof price !== 'number' ||
+    !Number.isFinite(price) ||
+    price <= 0 ||
+    typeof servings !== 'number' ||
+    !Number.isFinite(servings) ||
+    servings <= 0
+  ) {
+    return null;
+  }
+  const unit = servings === 1 ? 'serving' : 'servings';
+  return `$${price.toFixed(2)} · ${servings} ${unit}`;
+};
+
 const formatVariantLabel = (label: string | null) => {
   if (!label) return null;
   const trimmed = label.trim();
@@ -31,7 +49,8 @@ const formatVariantLabel = (label: string | null) => {
   if (closeCount > openCount) {
     return trimmed.replace(/\)+$/, '');
   }
-  return trimmed;
+  // Collapse double-wrapped trailing parens like "Chocolate (11 fl oz))" or "(Chocolate (11 fl oz))"
+  return trimmed.replace(/^\((.+)\)$/, '$1').replace(/\(\s*([^()]+?)\s*\(\s*([^()]+?)\s*\)\s*\)/g, '$1 · $2');
 };
 
 export default async function Glp1ShakesPage() {
@@ -56,7 +75,7 @@ export default async function Glp1ShakesPage() {
         <div className="space-y-3">
           <div>
             <p className="font-semibold text-slate-900">
-1. Protein per 100 kcal (Lean Density Score)
+              1. Protein per 100 kcal (Lean Density Score)
             </p>
             <p className="mt-0.5">
               Formula:{' '}
@@ -72,7 +91,7 @@ export default async function Glp1ShakesPage() {
 
           <div>
             <p className="font-semibold text-slate-900">
-2. Cost per 25 g of Protein (Normalized Price)
+              2. Cost per 25 g of Protein (Normalized Price)
             </p>
             <p className="mt-0.5">
               Formula:{' '}
@@ -111,7 +130,13 @@ export default async function Glp1ShakesPage() {
         </div>
 
         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-          <table className="min-w-full divide-y divide-slate-200 text-left text-sm tabular-nums">
+          <table
+            aria-label="RTD Protein Shakes comparison table"
+            className="min-w-full divide-y divide-slate-200 text-left text-sm tabular-nums"
+          >
+            <caption className="sr-only">
+              Ready-to-drink protein shakes ranked by protein per 100 kcal with pack price, servings, and cost per 25 g protein.
+            </caption>
             <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600">
               <tr>
                 <th scope="col" className="px-4 py-3">Product</th>
@@ -122,6 +147,7 @@ export default async function Glp1ShakesPage() {
                 <th scope="col" className="px-4 py-3 text-right">Fiber</th>
                 <th scope="col" className="px-4 py-3 text-right">Added Sugar</th>
                 <th scope="col" className="px-4 py-3 text-right">Sodium</th>
+                <th scope="col" className="px-4 py-3 text-right">Pack &amp; Servings</th>
                 <th scope="col" className="px-4 py-3 text-right">$ / 25 g Protein</th>
                 <th scope="col" className="px-4 py-3 text-right">Offer</th>
               </tr>
@@ -129,7 +155,7 @@ export default async function Glp1ShakesPage() {
             <tbody className="divide-y divide-slate-100 text-slate-700">
               {ranked.length === 0 ? (
                 <tr>
-                  <td colSpan={10} className="px-4 py-8 text-center text-sm text-slate-500">
+                  <td colSpan={11} className="px-4 py-8 text-center text-sm text-slate-500">
                     No active RTD shake SKUs found yet.
                   </td>
                 </tr>
@@ -141,9 +167,18 @@ export default async function Glp1ShakesPage() {
                   const addedSugarG = item.nutrients.added_sugar_g ?? 0;
                   const sodiumMg = item.nutrients.sodium_mg ?? 0;
                   const density = calcProteinPer100Kcal(proteinG, calories);
+                  const retailPrice =
+                    item.retail_price_usd !== null && item.retail_price_usd !== undefined
+                      ? Number(item.retail_price_usd)
+                      : null;
+                  const servingsCount =
+                    item.servings_per_container !== null && item.servings_per_container !== undefined
+                      ? Number(item.servings_per_container)
+                      : null;
+                  const packServingsLabel = formatPackServings(retailPrice, servingsCount);
                   const costPerServing = calcCostPerServing(
-                    Number(item.retail_price_usd),
-                    Number(item.servings_per_container)
+                    retailPrice ?? 0,
+                    servingsCount ?? 0
                   );
                   const costPer25g = calcCostPer25gProtein(costPerServing, proteinG);
                   const cleanVariant = formatVariantLabel(item.variant_label);
@@ -168,6 +203,18 @@ export default async function Glp1ShakesPage() {
                       <td className="px-4 py-3 text-right whitespace-nowrap">{fiberG} g</td>
                       <td className="px-4 py-3 text-right whitespace-nowrap">{addedSugarG} g</td>
                       <td className="px-4 py-3 text-right whitespace-nowrap">{sodiumMg} mg</td>
+                      <td className="px-4 py-3 text-right whitespace-nowrap">
+                        {packServingsLabel ? (
+                          <span className="font-medium text-slate-900">{packServingsLabel}</span>
+                        ) : (
+                          <span
+                            className="text-slate-400"
+                            aria-label="Pack price not yet verified"
+                          >
+                            —
+                          </span>
+                        )}
+                      </td>
                       <td className="px-4 py-3 text-right font-semibold text-slate-900 whitespace-nowrap">
                         {formatCurrency(costPer25g)}
                       </td>
