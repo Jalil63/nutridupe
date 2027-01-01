@@ -181,6 +181,7 @@ export default function RootLayout({
                   <li><Link href="/glp-1" className="hover:text-white transition">GLP-1 Hub</Link></li>
                   <li><Link href="/research-guides" className="hover:text-white transition">Research Guides</Link></li>
                   <li><Link href="/research-methodology" className="hover:text-white transition">How We Score</Link></li>
+                  <li><Link href="/author" className="hover:text-white transition">Author &amp; Editorial</Link></li>
                   <li><Link href="/about" className="hover:text-white transition">About</Link></li>
                 </ul>
               </div>
