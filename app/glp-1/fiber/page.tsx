@@ -22,6 +22,37 @@ export const metadata: Metadata = {
 
 const formatCurrency = (val: number) => `$${val.toFixed(2)}`;
 
+const formatPackServings = (
+  price: number | null | undefined,
+  servings: number | null | undefined
+): string | null => {
+  if (
+    typeof price !== 'number' ||
+    !Number.isFinite(price) ||
+    price <= 0 ||
+    typeof servings !== 'number' ||
+    !Number.isFinite(servings) ||
+    servings <= 0
+  ) {
+    return null;
+  }
+  const unit = servings === 1 ? 'serving' : 'servings';
+  return `$${price.toFixed(2)} · ${servings} ${unit}`;
+};
+
+const formatVariantLabel = (label: string | null) => {
+  if (!label) return null;
+  const trimmed = label.trim();
+  const openCount = (trimmed.match(/\(/g) ?? []).length;
+  const closeCount = (trimmed.match(/\)/g) ?? []).length;
+  if (closeCount > openCount) {
+    return trimmed.replace(/\)+$/, '');
+  }
+  return trimmed
+    .replace(/^\((.+)\)$/, '$1')
+    .replace(/\(\s*([^()]+?)\s*\(\s*([^()]+?)\s*\)\s*\)/g, '$1 · $2');
+};
+
 export default async function Glp1FiberPage() {
   const skus = await getGlp1SkusByCategory('fiber');
 
@@ -52,7 +83,7 @@ export default async function Glp1FiberPage() {
         <div className="space-y-3">
           <div>
             <p className="font-semibold text-slate-900">
-1. Cost per 5 g of Fiber (Normalized Price)
+              1. Cost per 5 g of Fiber (Normalized Price)
             </p>
             <p className="mt-0.5">
               Formula:{' '}
@@ -68,7 +99,7 @@ export default async function Glp1FiberPage() {
 
           <div>
             <p className="font-semibold text-slate-900">
-2. Fiber Tolerance Note
+              2. Fiber Tolerance Note
             </p>
             <p className="mt-0.5 text-slate-500">
               Soluble and prebiotic fibers behave differently during digestion. Introduce supplemental fiber gradually with adequate fluids and confirm dosage with your clinician.
@@ -101,7 +132,13 @@ export default async function Glp1FiberPage() {
         </div>
 
         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-          <table className="min-w-full divide-y divide-slate-200 text-left text-sm tabular-nums">
+          <table
+            aria-label="Fiber Supplements comparison table"
+            className="min-w-full divide-y divide-slate-200 text-left text-sm tabular-nums"
+          >
+            <caption className="sr-only">
+              Fiber supplements ranked by cost per 5 g of fiber with pack price, servings, fiber source, and testing claims.
+            </caption>
             <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600">
               <tr>
                 <th scope="col" className="px-4 py-3">Product</th>
@@ -111,6 +148,7 @@ export default async function Glp1FiberPage() {
                 <th scope="col" className="px-4 py-3 text-right">Calories</th>
                 <th scope="col" className="px-4 py-3 text-right">Added Sugar</th>
                 <th scope="col" className="px-4 py-3">Testing Claim</th>
+                <th scope="col" className="px-4 py-3 text-right">Pack &amp; Servings</th>
                 <th scope="col" className="px-4 py-3 text-right">$ / 5 g Fiber</th>
                 <th scope="col" className="px-4 py-3 text-right">Offer</th>
               </tr>
@@ -118,7 +156,7 @@ export default async function Glp1FiberPage() {
             <tbody className="divide-y divide-slate-100 text-slate-700">
               {ranked.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="px-4 py-8 text-center text-sm text-slate-500">
+                  <td colSpan={10} className="px-4 py-8 text-center text-sm text-slate-500">
                     No active fiber SKUs found yet.
                   </td>
                 </tr>
@@ -127,11 +165,21 @@ export default async function Glp1FiberPage() {
                   const fiberG = item.nutrients.fiber_g ?? 0;
                   const calories = item.nutrients.calories ?? 0;
                   const addedSugarG = item.nutrients.added_sugar_g ?? 0;
+                  const retailPrice =
+                    item.retail_price_usd !== null && item.retail_price_usd !== undefined
+                      ? Number(item.retail_price_usd)
+                      : null;
+                  const servingsCount =
+                    item.servings_per_container !== null && item.servings_per_container !== undefined
+                      ? Number(item.servings_per_container)
+                      : null;
+                  const packServingsLabel = formatPackServings(retailPrice, servingsCount);
                   const costPerServing = calcCostPerServing(
-                    Number(item.retail_price_usd),
-                    Number(item.servings_per_container)
+                    retailPrice ?? 0,
+                    servingsCount ?? 0
                   );
                   const costPer5g = calcCostPer5gFiber(costPerServing, fiberG);
+                  const cleanVariant = formatVariantLabel(item.variant_label);
 
                   return (
                     <tr key={item.id} className="hover:bg-slate-50/80 transition">
@@ -139,7 +187,7 @@ export default async function Glp1FiberPage() {
                         <div className="font-semibold text-slate-900">{item.brand}</div>
                         <div className="text-xs text-slate-500">
                           {item.product_name}
-                          {item.variant_label ? ` (${item.variant_label})` : ''}
+                          {cleanVariant ? ` (${cleanVariant})` : ''}
                         </div>
                       </td>
                       <td className="px-4 py-3 text-xs whitespace-nowrap">
@@ -154,7 +202,19 @@ export default async function Glp1FiberPage() {
                       <td className="px-4 py-3 text-right whitespace-nowrap">{calories} kcal</td>
                       <td className="px-4 py-3 text-right whitespace-nowrap">{addedSugarG} g</td>
                       <td className="px-4 py-3 text-xs whitespace-nowrap">
-                        {item.testing_claim ?? 'Verify brand COA'}
+                        {item.testing_claim ?? 'Not disclosed on label'}
+                      </td>
+                      <td className="px-4 py-3 text-right whitespace-nowrap">
+                        {packServingsLabel ? (
+                          <span className="font-medium text-slate-900">{packServingsLabel}</span>
+                        ) : (
+                          <span
+                            className="text-slate-400"
+                            aria-label="Pack price not yet verified"
+                          >
+                            —
+                          </span>
+                        )}
                       </td>
                       <td className="px-4 py-3 text-right font-bold text-emerald-700 whitespace-nowrap">
                         {formatCurrency(costPer5g)}
