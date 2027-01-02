@@ -86,9 +86,9 @@ export function Glp1SpokeLayout({
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
           {title}
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-emerald-100/80 leading-relaxed">
-          {subtitle}
-        </p>
+        <p className="mt-2 text-xs text-slate-600">
+        Disclosure: Some links on this page are affiliate links. NutriDupe may earn a commission at no extra cost to you.
+      </p>
       </header>
 
       {children}
