@@ -215,10 +215,11 @@ export default async function Glp1ElectrolytesPage() {
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
                         <SkuOfferLink
-                          href={item.affiliate_url}
-                          priceCheckedAt={item.price_checked_at}
-                          productName={`${item.brand} ${item.product_name}`}
-                        />
+                         href={item.offer_url}
+                         productName={`${item.brand} ${item.product_name}`}
+                         priceCheckedAt={item.price_checked_at}
+                         retailer={item.retailer}
+                       />
                       </td>
                     </tr>
                   );
