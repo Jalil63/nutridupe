@@ -139,7 +139,7 @@ export default function RootLayout({
                   About
                 </Link>
                 <div className="pt-3 flex flex-col gap-2">
-                  <Link href="/compare-formulas" className="text-xs font-semibold text-center py-2.5 bg-emerald-600 text-white rounded-lg shadow-sm">
+                  <Link href="/compare-formulas" className="text-xs font-semibold text-center py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg shadow-sm">
                     All Formulas
                   </Link>
                 </div>
@@ -199,7 +199,7 @@ export default function RootLayout({
             </div>
 
             {/* Mandatory FDA & Legal Disclaimers */}
-            <div className="border-t border-gray-800 pt-6 text-[11px] text-gray-500 space-y-3 leading-relaxed">
+            <div className="border-t border-gray-800 pt-6 text-[11px] text-gray-400 space-y-3 leading-relaxed">
               <p>
                 <strong>FDA Disclaimer:</strong> Statements made on this website have not been evaluated by the Food and Drug Administration. Products discussed are not intended to diagnose, treat, cure, or prevent any disease. Always consult with a qualified healthcare professional before starting any supplement regimen.
               </p>
